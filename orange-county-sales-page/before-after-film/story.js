@@ -24,6 +24,25 @@ window.VIP_FILM_STORY = {
   site: 'viphomepainting.com',
 
   hook: { line: 'The Gallaghers saw their house in all 11 colors.', accent: "Here's the one they chose." },
+  // Scene 2: every scheme they saw, rendered on their house (ends on theirs)
+  allSchemes: [
+    ['Riviera Tuxedo', 'riviera'], ['Euro-Industrial Estate', 'euro'], ['Obsidian Monolith', 'obsidian'],
+    ['Pacific Sage Estate', 'pacificsage'], ['Ibiza Luxury Villa', 'ibiza'], ['Newport Admiral', 'admiral'],
+    ['Marine Layer', 'marinelayer'], ['Pebble Beach Manor', 'pebblebeach'], ['Santa Barbara Luxe', 'spanish'],
+    ['Beverly Hills Resort', 'resort'], ['Coastal Organic Compound', 'organic']
+  ],
+  gridLabel: { line: '11 schemes.', accent: 'One house.' },
+
+  // Scene 3: the problem with choosing from a sample (no claims, no numbers)
+  problem: [
+    { eyebrow: 'The usual way', line: 'Choose from a small sample.', accent: 'On the house, it reads differently.' },
+    { eyebrow: 'The usual way', line: 'Then paint it again.', accent: 'The second job costs what the first did.' }
+  ],
+
+  // Scene 9: the crew. FOOTAGE NEEDED: 4 clips, ~2s each, from a real job.
+  // Until then the film shows labeled placeholders.
+  crew: { eyebrow: 'Then we painted it', cuts: ['Masking', 'Spraying', 'Installing', 'Finishing'], clips: [] },
+
   turn: { eyebrow: 'Custom Visualization Service', line: 'Then every detail,', accent: 'on their own house.' },
 
   // Photos — all registered to one frame so the house never moves.

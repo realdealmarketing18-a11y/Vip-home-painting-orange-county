@@ -124,3 +124,34 @@
 .vf[data-ratio="9x16"] .vf-who img { width: 96px; height: 96px; }
 .vf[data-ratio="9x16"] .vf-who b { font-size: 34px; }
 .vf[data-ratio="9x16"] .vf-who, .vf[data-ratio="4x5"] .vf-who { text-align: left; }
+
+/* scene 2: every scheme, rendered on their house */
+.vf-grid { position: absolute; z-index: 3; display: grid; gap: 16px; grid-auto-rows: 1fr; }
+.vf-tile { position: relative; border-radius: 12px; overflow: hidden; background-size: cover; background-position: center;
+  border: 1px solid rgba(201,169,97,.45); opacity: 0; }
+.vf-tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; font-size: 17px; font-weight: 600;
+  background: linear-gradient(to top, rgba(12,15,40,.9), rgba(12,15,40,0)); color: var(--cream); }
+.vf-tile-label { background: none; border-color: transparent; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; text-align: center; opacity: 1; font-family: 'VF Fraunces', Georgia, serif; }
+.vf-tile-label b { font-weight: 500; font-size: 48px; color: var(--cream); }
+.vf-tile-label em { font-size: 40px; color: var(--gold-bright); }
+.vf[data-ratio="9x16"] .vf-tile-label, .vf[data-ratio="4x5"] .vf-tile-label { display: none; }
+
+/* scene 3: the sample and the wrong color */
+.vf-tint { position: absolute; inset: 0; background: #D27A45; mix-blend-mode: multiply; opacity: 0; pointer-events: none; }
+.vf-sample { position: absolute; left: 30%; top: 55%; z-index: 23; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.vf-sample .vf-can { width: 150px; height: 150px; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.vf-sample-label { padding: 6px 14px; border-radius: 6px; background: rgba(18,22,58,.85); color: var(--cream);
+  font-size: 18px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+
+/* scene 9: the crew */
+.vf-crew { position: absolute; inset: 0; opacity: 0; background: #0d1030; }
+.vf-cut { position: absolute; inset: 0; opacity: 0; }
+.vf-cut video { width: 100%; height: 100%; object-fit: cover; }
+.vf-cut-ph { position: absolute; inset: 40px; border: 3px dashed rgba(224,192,120,.6); border-radius: 18px;
+  display: grid; place-items: center; background: repeating-linear-gradient(135deg, #141846 0 22px, #181d52 22px 44px); }
+.vf-cut-ph span { font-size: 30px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(224,192,120,.8); }
+.vf-cut-label { position: absolute; left: 60px; top: 56px; display: flex; align-items: center; gap: 14px;
+  font-family: 'VF Fraunces', Georgia, serif; font-size: 44px; color: var(--cream); text-shadow: 0 2px 14px rgba(0,0,0,.7); }
+.vf-cut-label em { font-style: normal; font-family: 'VF Inter', sans-serif; font-size: 20px; font-weight: 700; width: 44px; height: 44px;
+  border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--navy); }

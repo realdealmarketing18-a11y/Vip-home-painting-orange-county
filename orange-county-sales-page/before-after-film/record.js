@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
 
-const FPS = 30, DUR = 30;
+const FPS = 30;
 const SIZES = { '16x9': [1920, 1080], '9x16': [1080, 1920], '4x5': [1080, 1350] };
 const URL = 'http://localhost:8765/orange-county-sales-page/before-after-film/';
 const OUT = path.join(__dirname, 'video');
@@ -26,6 +26,7 @@ async function record(ratio) {
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file],
     { stdio: ['pipe', 'inherit', 'inherit'] });
+  const DUR = await page.evaluate(() => window.VIPFilm.DUR);
   for (let i = 0; i < FPS * DUR; i++) {
     await page.evaluate(t => window.__film.render(t), i / FPS);
     const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
