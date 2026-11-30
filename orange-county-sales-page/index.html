@@ -1372,6 +1372,18 @@
 
   /* ============ 5/6. CASE STUDIES (navy + navy-deep) ============ */
   .cases-head { text-align: center; max-width: 820px; margin: 0 auto 48px; }
+  /* Before & After film — the same 30-second story recorded for posts
+     (source: before-after-film/; re-record with record.js after editing story.js) */
+  .ba-film { max-width: 1180px; margin: 0 auto 64px; }
+  .ba-film-frame { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; background: #12163A;
+    box-shadow: 0 30px 80px rgba(0,0,0,.4); border: 1px solid rgba(201,169,97,.35); }
+  .ba-film-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ba-film-replay { position: absolute; right: 16px; bottom: 16px; width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+    border: 1px solid rgba(201,169,97,.75); background: rgba(18,22,58,.75); color: var(--gold-bright); font-size: 18px; }
+  .ba-film-cap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 14px;
+    font-size: 14px; color: rgba(245,239,226,.75); }
+  .ba-film-cap em { font-family: var(--font-serif); color: var(--gold-bright); font-size: 16px; }
+  @media (max-width: 640px) { .ba-film { margin-bottom: 44px; } .ba-film-frame { border-radius: 14px; aspect-ratio: 4 / 5; } }
   .cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1280px; margin: 0 auto; }
   .case-card { background: #fff; color: var(--navy); border-radius: 20px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.30); border: 1px solid rgba(168,138,71,0.20); }
   .case-card .pill-wrap { margin-bottom: 14px; }
@@ -4442,6 +4454,19 @@
       <div class="eyebrow">Orange County Home Painting Projects</div>
       <h2 class="ttl">Orange County Estates That Got the Color <span class="accent">Right the First Time</span></h2>
     </div>
+    <!-- BEFORE & AFTER FILM — SWAP:CLIENT (illustrative homeowner until a real
+         client signs off). Source + story: before-after-film/story.js -->
+    <figure class="ba-film">
+      <div class="ba-film-frame">
+        <video id="baFilm" muted playsinline loop preload="none" poster="before-after-film/video/poster.jpg"
+               data-tall="before-after-film/video/vip-before-after-web-4x5.mp4" data-tall-poster="before-after-film/video/poster-4x5.jpg"
+               aria-label="30-second film: one Newport Beach home shown before painting, then in the color scheme, lighting, cedar shake and walnut garage door chosen step by step, ending on the finished house.">
+          <source src="before-after-film/video/vip-before-after-web.mp4" type="video/mp4">
+        </video>
+        <button class="ba-film-replay" id="baFilmReplay" type="button" aria-label="Replay the film">&#8635;</button>
+      </div>
+      <figcaption class="ba-film-cap"><em>Color scheme, lighting, texture &amp; material, finishing touches. Then their home.</em><span>Illustrative homeowner. Images are visualizations of one home.</span></figcaption>
+    </figure>
     <div class="cases-grid">
       <!-- Case 1: Douglas & Sheri -->
       <article class="case-card">
@@ -6137,5 +6162,24 @@ setTimeout(() => {
 })();
 </script>
 <!-- REEL:END -->
+<script>
+/* Before & After film: plays muted when it scrolls into view, pauses when it leaves.
+   Reduced-motion visitors get the poster and a play button instead of autoplay. */
+(function () {
+  var v = document.getElementById('baFilm'), b = document.getElementById('baFilmReplay');
+  if (!v) return;
+  // phones get the 4:5 cut, so the words stay readable
+  if (window.matchMedia && matchMedia('(max-width: 640px)').matches) {
+    v.poster = v.getAttribute('data-tall-poster');
+    v.querySelector('source').src = v.getAttribute('data-tall'); v.load();
+  }
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  b.addEventListener('click', function () { v.currentTime = 0; v.play(); });
+  if (still || !('IntersectionObserver' in window)) { v.setAttribute('controls', ''); return; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(function () {}); } else v.pause(); });
+  }, { threshold: 0.4 }).observe(v);
+})();
+</script>
 </body>
 </html>

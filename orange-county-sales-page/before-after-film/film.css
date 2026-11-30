@@ -1,0 +1,117 @@
+/* VIP Before & After film — one source for the sales page and every post.
+   Design units are pixels of the target video (1920x1080, 1080x1920, 1080x1350);
+   the stage is scaled to fit whatever box it sits in. */
+@font-face { font-family: 'VF Fraunces'; src: url('fonts/fraunces-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'VF Fraunces'; src: url('fonts/fraunces-latin-wght-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: block; }
+@font-face { font-family: 'VF Inter'; src: url('fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+
+.vf { --navy: #1A1F4E; --navy-deep: #12163A; --gold: #C9A961; --gold-bright: #E0C078; --cream: #F5EFE2;
+  position: relative; width: 100%; overflow: hidden; background: var(--navy-deep); }
+.vf[data-ratio="16x9"] { aspect-ratio: 16 / 9; }
+.vf[data-ratio="9x16"] { aspect-ratio: 9 / 16; }
+.vf[data-ratio="4x5"]  { aspect-ratio: 4 / 5; }
+.vf-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden;
+  font-family: 'VF Inter', Inter, system-ui, sans-serif; color: var(--cream);
+  background: radial-gradient(120% 90% at 50% 40%, #232a63 0%, var(--navy) 45%, var(--navy-deep) 100%); }
+.vf-stage * { box-sizing: border-box; }
+.vf-stage::before { content: ''; position: absolute; inset: 22px; border: 1px solid rgba(201,169,97,.22); border-radius: 6px; pointer-events: none; z-index: 1; }
+
+/* ---- the house window ---- */
+.vf-house { position: absolute; overflow: hidden; border-radius: 18px; z-index: 2;
+  box-shadow: 0 40px 90px rgba(0,0,0,.45), 0 0 0 1px rgba(201,169,97,.45); }
+.vf-zoom { position: absolute; inset: 0; transform-origin: 50% 45%; }
+.vf-layer { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; }
+.vf-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 55%; pointer-events: none;
+  background: linear-gradient(to top, rgba(10,12,34,.86) 0%, rgba(10,12,34,.55) 45%, rgba(10,12,34,0) 100%); }
+.vf-chip { position: absolute; left: 26px; top: 24px; padding: 10px 18px; border-radius: 999px;
+  background: rgba(18,22,58,.72); border: 1px solid rgba(201,169,97,.6); color: var(--gold-bright);
+  font-size: 18px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; backdrop-filter: blur(6px); }
+.vf-tag { position: absolute; right: 26px; top: 26px; padding: 8px 14px; border-radius: 6px;
+  background: rgba(18,22,58,.62); color: rgba(245,239,226,.86); font-size: 15px; letter-spacing: .08em; }
+.vf-wipe { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--gold-bright);
+  box-shadow: 0 0 24px 4px rgba(224,192,120,.75); opacity: 0; }
+.vf-ba { position: absolute; bottom: 30px; padding: 10px 18px; border-radius: 6px; font-size: 20px; font-weight: 700;
+  letter-spacing: .26em; text-transform: uppercase; background: rgba(18,22,58,.75); color: var(--cream); opacity: 0; }
+.vf-ba.l { left: 30px; } .vf-ba.r { right: 30px; color: var(--gold-bright); }
+.vf-sweep { position: absolute; inset: 0; opacity: 0; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(105deg, rgba(224,192,120,0) 35%, rgba(255,236,190,.55) 50%, rgba(224,192,120,0) 65%);
+  background-size: 300% 100%; }
+
+/* ---- option trays ---- */
+.vf-tray { position: absolute; display: flex; gap: 18px; z-index: 3; }
+.vf-tray.col { flex-direction: column; }
+.vf-tray-label { position: absolute; font-size: 15px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--gold); white-space: nowrap; }
+.vf-card { position: relative; flex: 1; border-radius: 14px; overflow: hidden; min-width: 0;
+  background: rgba(255,255,255,.05); border: 1.5px solid rgba(201,169,97,.38); }
+.vf-thumb { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.vf-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; font-size: 18px; font-weight: 600;
+  background: linear-gradient(to top, rgba(12,15,40,.92), rgba(12,15,40,.55)); color: var(--cream); line-height: 1.2; }
+.vf-card.scheme { display: flex; align-items: center; gap: 16px; padding: 0 56px 0 20px; background: rgba(18,22,58,.85); }
+.vf-card.scheme .vf-name { position: static; background: none; padding: 0; font-family: 'VF Fraunces', Georgia, serif;
+  font-weight: 500; font-size: 24px; }
+.vf-cans { display: flex; gap: 8px; flex: none; }
+.vf-can { position: relative; width: 56px; height: 56px; flex: none;
+  background: url('../assets/can-top.jpg') center / cover no-repeat; border-radius: 50%; }
+.vf-can::before, .vf-can::after { content: ''; position: absolute; left: 9.5%; right: 10.5%; top: 10%; bottom: 9%;
+  border-radius: 50%; background: var(--c, #fff); }
+.vf-can::before { mix-blend-mode: multiply; opacity: .92; }
+.vf-can::after  { mix-blend-mode: soft-light; opacity: .55; }
+.vf-strike { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0;
+  background: rgba(12,15,40,.9); }
+.vf-strike i { position: absolute; left: 6%; top: 50%; height: 3px; background: var(--gold-bright); transform: rotate(-8deg); transform-origin: 0 50%; }
+.vf-strike span { position: relative; padding: 6px 12px; font-size: 17px; font-weight: 600; color: var(--cream);
+  background: rgba(18,22,58,.9); border-radius: 6px; text-align: center; max-width: 92%; line-height: 1.25; }
+.vf-check { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--gold); color: var(--navy); font-size: 20px; font-weight: 800; display: grid; place-items: center; opacity: 0; }
+.vf-card.scheme .vf-check { top: 50%; margin-top: -17px; right: 14px; }
+.vf[data-ratio="16x9"] .vf-card.scheme { gap: 12px; padding: 0 46px 0 16px; }
+.vf[data-ratio="16x9"] .vf-card.scheme .vf-can { width: 40px; height: 40px; }
+.vf[data-ratio="16x9"] .vf-card.scheme .vf-cans { gap: 5px; }
+.vf[data-ratio="16x9"] .vf-card.scheme .vf-name { font-size: 20px; white-space: nowrap; }
+.vf-card.scheme .vf-strike i { transform: rotate(-3deg); }
+
+/* ---- captions ---- */
+.vf-caps { position: absolute; z-index: 4; pointer-events: none; }
+.vf-cap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; opacity: 0; }
+.vf-eyebrow { font-size: 20px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 14px; }
+.vf-title { text-wrap: balance; font-family: 'VF Fraunces', Georgia, serif; font-weight: 500; font-size: 60px; line-height: 1.08; color: var(--cream); letter-spacing: -.01em; }
+.vf-accent { display: block; font-style: italic; color: var(--gold-bright); }
+.vf-meta { margin-top: 12px; font-size: 20px; letter-spacing: .04em; color: rgba(245,239,226,.75); }
+.vf-sub { margin-top: 12px; font-size: 28px; line-height: 1.3; color: rgba(245,239,226,.94); }
+.vf[data-ratio="9x16"] .vf-cap, .vf[data-ratio="4x5"] .vf-cap { justify-content: center; text-align: center; align-items: center; }
+.vf[data-ratio="9x16"] .vf-title { font-size: 74px; }
+.vf[data-ratio="9x16"] .vf-eyebrow { font-size: 24px; }
+.vf[data-ratio="9x16"] .vf-sub { font-size: 34px; }
+.vf[data-ratio="9x16"] .vf-meta { font-size: 24px; }
+.vf[data-ratio="4x5"] .vf-title { font-size: 58px; }
+.vf[data-ratio="4x5"] .vf-sub { font-size: 30px; }
+
+/* ---- the option flying into the house ---- */
+.vf-flyer { position: absolute; z-index: 6; border-radius: 14px; overflow: hidden; opacity: 0; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--gold-bright), 0 18px 50px rgba(0,0,0,.5); background-size: cover; background-position: center; }
+.vf-flyer.scheme { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(18,22,58,.9); border-radius: 999px; }
+.vf-burst { position: absolute; z-index: 5; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
+  border: 3px solid var(--gold-bright); opacity: 0; pointer-events: none; }
+
+/* ---- end card ---- */
+.vf-cta { position: absolute; inset: 0; z-index: 8; background: var(--cream); color: var(--navy); opacity: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px; }
+.vf-cta img { width: 520px; mix-blend-mode: multiply; margin-bottom: 26px; }
+.vf-cta .t { text-wrap: balance; max-width: 1000px; font-family: 'VF Fraunces', Georgia, serif; font-weight: 500; font-size: 66px; line-height: 1.08; }
+.vf-cta .t em { color: #A88A47; }
+.vf-cta .s { margin-top: 22px; font-size: 28px; color: #3b3f66; }
+.vf-cta .p { margin-top: 30px; padding: 18px 40px; border-radius: 999px; background: var(--navy); color: var(--cream);
+  font-size: 40px; font-weight: 700; letter-spacing: .03em; }
+.vf-cta .w { margin-top: 18px; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: #A88A47; font-weight: 700; }
+.vf-cta .fine { position: absolute; bottom: 40px; left: 0; right: 0; font-size: 16px; color: #6b6e8a; }
+.vf[data-ratio="9x16"] .vf-cta .t { font-size: 76px; max-width: 900px; }
+.vf[data-ratio="9x16"] .vf-cta img { width: 640px; }
+.vf[data-ratio="9x16"] .vf-cta .s { font-size: 34px; }
+.vf[data-ratio="9x16"] .vf-cta .p { font-size: 48px; }
+
+/* page-only: play/replay control, hidden while recording */
+.vf-ctrl { position: absolute; right: 14px; bottom: 14px; z-index: 9; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(201,169,97,.7); background: rgba(18,22,58,.7); color: #E0C078; font-size: 16px; cursor: pointer; }
+.vf.rendering .vf-ctrl { display: none; }
+@media (prefers-reduced-motion: reduce) { .vf-ctrl { display: none; } }

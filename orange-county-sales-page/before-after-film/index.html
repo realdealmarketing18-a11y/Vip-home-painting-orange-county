@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VIP Before &amp; After Film</title>
+<link rel="stylesheet" href="film.css">
+<style>
+  html, body { margin: 0; background: #0d1030; }
+  body.preview { min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 12px 40px; box-sizing: border-box; font-family: system-ui, sans-serif; color: #F5EFE2; }
+  .preview .wrap { width: min(100%, var(--w, 960px)); }
+  .preview nav a { color: #E0C078; margin: 0 10px; font-weight: 600; }
+  body.render .wrap { width: 100vw; }
+</style>
+</head>
+<body>
+<nav id="nav"><a href="?ratio=16x9">16:9 page</a><a href="?ratio=9x16">9:16 reel</a><a href="?ratio=4x5">4:5 feed</a></nav>
+<div class="wrap"><div class="vf" id="film"></div></div>
+<script src="story.js"></script>
+<script src="film.js"></script>
+<script>
+  var q = new URLSearchParams(location.search), ratio = q.get('ratio') || '16x9', render = q.has('render');
+  var root = document.getElementById('film'); root.setAttribute('data-ratio', ratio);
+  document.body.className = render ? 'render' : 'preview';
+  if (render) { root.classList.add('rendering'); document.getElementById('nav').remove(); }
+  else document.querySelector('.wrap').style.setProperty('--w', ratio === '16x9' ? '1100px' : ratio === '9x16' ? '420px' : '560px');
+  var film = new VIPFilm.Film(root, window.VIP_FILM_STORY);
+  window.__film = film;
+  document.fonts.ready.then(function () {
+    film.fit();
+    if (q.has('t')) film.render(parseFloat(q.get('t')));
+    else if (!render) { film.loop = true; film.play(); }
+    window.__ready = true;
+  });
+</script>
+</body>
+</html>
