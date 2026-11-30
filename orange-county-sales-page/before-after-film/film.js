@@ -58,7 +58,7 @@
     var zoom = this.zoom = el('div', 'vf-zoom', house);
     var I = story.img, s = story.steps;
     this.layers = [
-      [0, I.before, .6], [6.45, I.trial, .5], [7.6, I.before, .45],
+      [0, I.before, .6],
       [STEP_AT[0] + 3.2, I.scheme, .7], [STEP_AT[1] + 1.15, I.lighting, .7],
       [STEP_AT[2] + 1.15, I.texture, .7], [STEP_AT[3] + 1.15, I.finish, .7],
       [HOME_AT + 1.1, I.before, .35]

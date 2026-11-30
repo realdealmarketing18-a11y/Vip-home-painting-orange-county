@@ -26,10 +26,9 @@ window.VIP_FILM_STORY = {
   // Photos — all aligned to one frame so the house never moves.
   img: {
     before:   'img/before.jpg',
-    trial:    'img/obsidian.jpg',     // the scheme she tried on and ruled out
     scheme:   'img/scheme.jpg',
     lighting: 'img/step-lighting.jpg',
-    texture:  'img/step-texture.jpg',
+    texture:  'img/step-texture.jpg',   // NEEDS 4K RENDER: + travertine cladding (see RENDER-PROMPTS.md)
     finish:   'img/step-finish.jpg'
   },
 
@@ -39,7 +38,7 @@ window.VIP_FILM_STORY = {
       ask: 'Which color, on this house?', askSub: 'She tried three on the real thing.',
       options: [
         { name: 'Obsidian Monolith', cans: ['#434341', '#2F2F30', '#5B5E62'],
-          out: 'Too dark against the clay roof', tryOn: true },               // SWAP:CLIENT
+          out: 'Too dark against the clay roof' },               // SWAP:CLIENT
         { name: 'Ibiza Luxury Villa', cans: ['#D1C7B8', '#E8E3DA', '#C8B59B'],
           out: 'Too close to the beige she had' },                             // SWAP:CLIENT
         { name: 'Pacific Sage Estate', cans: ['#95978A', '#E6DFD3', '#A98D4B'], chosen: true,
@@ -61,21 +60,21 @@ window.VIP_FILM_STORY = {
     {
       key: 'texture', n: 3, name: 'Texture & Material',
       options: [
-        { name: 'Cedar Shake', thumb: '../viz-photos/thumb-siding-cedar-shake.jpg', chosen: true },
-        { name: 'Board & Batten', thumb: '../viz-photos/thumb-siding-board-batten.jpg' },
-        { name: 'Stacked Stone', thumb: '../viz-photos/thumb-siding-stacked-stone-veneer.jpg' }
+        { name: 'Travertine Cladding', thumb: 'img/thumb-travertine.jpg', chosen: true },
+        { name: 'Stacked Stone', thumb: '../viz-photos/thumb-siding-stacked-stone-veneer.jpg' },
+        { name: 'Board & Batten', thumb: '../viz-photos/thumb-siding-board-batten.jpg' }
       ],
-      why: 'Warm wood on the tower and the gables.',                           // SWAP:CLIENT
-      target: [0.406, 0.34]
+      why: 'Old-world stone that will not burn.',                              // SWAP:CLIENT
+      target: [0.50, 0.45]
     },
     {
       key: 'finish', n: 4, name: 'Finishing touches',
       options: [
         { name: 'Smoked Glass Garage', thumb: '../viz-photos/thumb-premium-smoked-glass-garage.jpg' },
-        { name: 'Walnut Wood Garage', thumb: '../viz-photos/thumb-premium-walnut-wood-garage.jpg', chosen: true },
+        { name: 'Wood-Look Steel Garage', thumb: '../viz-photos/thumb-premium-walnut-wood-garage.jpg', chosen: true },
         { name: 'Limestone Pillars', thumb: '../viz-photos/thumb-premium-limestone-pillars.jpg' }
       ],
-      why: 'The garage stops being the biggest blank wall.',                   // SWAP:CLIENT
+      why: 'The warmth of walnut, in steel.',                   // SWAP:CLIENT
       target: [0.31, 0.56]
     }
   ],
