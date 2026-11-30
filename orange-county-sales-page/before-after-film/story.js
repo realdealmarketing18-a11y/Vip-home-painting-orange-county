@@ -3,79 +3,82 @@
    The film (film.js) reads everything below. The sales page and every
    post are recorded from the same film, so one edit here updates all.
 
-   SWAP:CLIENT — this is an ILLUSTRATIVE homeowner (a demonstration, not
-   a real client). Every client line below is marked SWAP:CLIENT. When a
-   real homeowner gives written permission + photos, replace those lines,
-   drop their aligned photos into img/, and set illustrative: false.
+   CLIENT: the Gallagher family — real clients, cleared by Fabian on
+   2026-09-23 to be named and portrayed in ads (registry: gallagher-family).
+   Their imagery is RENDERED, not photographed: label it as a rendering,
+   never as a photo of the day. Choices below are their confirmed ones
+   (Fabian, 2026-11-30). No invented quotes, days or dollars.
 
    Visualizer order never changes: Color scheme → Lighting →
    Texture & Material → Finishing touches → Their home.
    ===================================================================== */
 window.VIP_FILM_STORY = {
-  illustrative: true,                                   // SWAP:CLIENT → false once real
-  place: 'Newport Beach',                               // SWAP:CLIENT
+  client: {
+    name: 'The Gallagher Family',
+    place: 'Pelican Hill, Newport Beach',
+    photo: '../assets/avatar-gallagher.jpg'
+  },
+  tag: "Rendered visualization of the Gallaghers' project",
+  fine: 'The Gallagher family, Pelican Hill, Newport Beach. Images are renderings of their project, not photographs.',
   phone: '(949) 418-6461',                              // = config.phone
   site: 'viphomepainting.com',
 
-  hook: {                                               // F8 story formula
-    line: 'She taped 11 paint chips to her stucco.',    // SWAP:CLIENT
-    accent: 'None of them looked right.'                // SWAP:CLIENT
-  },
-  turn: { line: 'So she saw her own house', accent: 'in every option first.' },
+  hook: { line: 'The Gallaghers saw their house in all 11 colors.', accent: "Here's the one they chose." },
+  turn: { eyebrow: 'Custom Visualization Service', line: 'Then every detail,', accent: 'on their own house.' },
 
-  // Photos — all aligned to one frame so the house never moves.
+  // Photos — all registered to one frame so the house never moves.
+  // PLACEHOLDER until the 4K step renders exist (RENDER-PROMPTS.md):
+  // every step shows their finished render.
   img: {
-    before:   'img/before.jpg',
-    scheme:   'img/scheme.jpg',
-    lighting: 'img/step-lighting.jpg',
-    texture:  'img/step-texture.jpg',   // NEEDS 4K RENDER: + travertine cladding (see RENDER-PROMPTS.md)
-    finish:   'img/step-finish.jpg'
+    before:   'img/before-gallagher.jpg',
+    scheme:   'img/organic-placeholder.jpg',   // 4K: scheme only
+    lighting: 'img/organic-placeholder.jpg',   // 4K: + bronze geometric lanterns
+    texture:  'img/organic-placeholder.jpg',   // 4K: + wood-slat entry
+    finish:   'img/organic-placeholder.jpg'    // 4K: + cedar garage, limestone pillars
   },
 
   steps: [
     {
       key: 'scheme', n: 1, name: 'Color scheme',
-      ask: 'Which color, on this house?', askSub: 'She tried three on the real thing.',
+      ask: 'Which color, on this house?', askSub: 'They saw every scheme on the real thing.',
       options: [
-        { name: 'Obsidian Monolith', cans: ['#434341', '#2F2F30', '#5B5E62'],
-          out: 'Too dark against the clay roof' },               // SWAP:CLIENT
-        { name: 'Ibiza Luxury Villa', cans: ['#D1C7B8', '#E8E3DA', '#C8B59B'],
-          out: 'Too close to the beige she had' },                             // SWAP:CLIENT
-        { name: 'Pacific Sage Estate', cans: ['#95978A', '#E6DFD3', '#A98D4B'], chosen: true,
-          meta: 'Evergreen Fog SW 9130 · Shoji White SW 7042' }
+        { name: 'Riviera Tuxedo', cans: ['#EDEAE4', '#2A2A2C', '#3B3B3E'], out: 'Not the one' },
+        { name: 'Newport Admiral', cans: ['#C9C6C0', '#F0EFE9', '#2F2F30'], out: 'Not the one' },
+        { name: 'Coastal Organic Compound', cans: ['#EDE8DC', '#54504A', '#9C7B53'], chosen: true,
+          meta: 'Alabaster SW 7008 · Urbane Bronze SW 7048' }
       ],
-      why: 'A calm green that still reads warm at dusk.',                      // SWAP:CLIENT
+      why: null,
       target: [0.50, 0.42]
     },
     {
       key: 'lighting', n: 2, name: 'Lighting',
       options: [
         { name: 'LED Slot Sconce', thumb: '../viz-photos/thumb-light-led-slot-sconce.jpg' },
-        { name: 'Iron Scroll Lantern', thumb: '../viz-photos/thumb-light-iron-scroll-lantern.jpg', chosen: true },
-        { name: 'Bronze Coach Pendant', thumb: '../viz-photos/thumb-light-bronze-coach-pendant.jpg' }
+        { name: 'Iron Scroll Lantern', thumb: '../viz-photos/thumb-light-iron-scroll-lantern.jpg' },
+        { name: 'Bronze Geometric Lantern', thumb: '../viz-photos/thumb-light-bronze-coach-pendant.jpg', chosen: true }
       ],
-      why: 'Amber glass that welcomes you up the drive.',                      // SWAP:CLIENT
-      target: [0.206, 0.45]
+      why: 'Warm light that frames the front door.',
+      target: [0.44, 0.40]
     },
     {
       key: 'texture', n: 3, name: 'Texture & Material',
       options: [
-        { name: 'Travertine Cladding', thumb: 'img/thumb-travertine.jpg', chosen: true },
+        { name: 'Wood-Slat Entry', thumb: 'img/thumb-wood-slat.jpg', chosen: true },
         { name: 'Stacked Stone', thumb: '../viz-photos/thumb-siding-stacked-stone-veneer.jpg' },
         { name: 'Board & Batten', thumb: '../viz-photos/thumb-siding-board-batten.jpg' }
       ],
-      why: 'Old-world stone that will not burn.',                              // SWAP:CLIENT
-      target: [0.50, 0.45]
+      why: 'Warm wood that turns the entry into a portal.',
+      target: [0.50, 0.30]
     },
     {
       key: 'finish', n: 4, name: 'Finishing touches',
       options: [
         { name: 'Smoked Glass Garage', thumb: '../viz-photos/thumb-premium-smoked-glass-garage.jpg' },
-        { name: 'Wood-Look Steel Garage', thumb: '../viz-photos/thumb-premium-walnut-wood-garage.jpg', chosen: true },
-        { name: 'Limestone Pillars', thumb: '../viz-photos/thumb-premium-limestone-pillars.jpg' }
+        { name: 'Cedar Garage + Limestone Pillars', thumb: 'img/thumb-cedar-garage.jpg', chosen: true },
+        { name: 'Walnut Steel Garage', thumb: '../viz-photos/thumb-premium-walnut-wood-garage.jpg' }
       ],
-      why: 'The warmth of walnut, in steel.',                   // SWAP:CLIENT
-      target: [0.31, 0.56]
+      why: 'The wood carries from the door to the garage.',
+      target: [0.22, 0.55]
     }
   ],
 

@@ -68,12 +68,12 @@
 .vf[data-ratio="16x9"] .vf-card.scheme { gap: 12px; padding: 0 46px 0 16px; }
 .vf[data-ratio="16x9"] .vf-card.scheme .vf-can { width: 40px; height: 40px; }
 .vf[data-ratio="16x9"] .vf-card.scheme .vf-cans { gap: 5px; }
-.vf[data-ratio="16x9"] .vf-card.scheme .vf-name { font-size: 20px; white-space: nowrap; }
+.vf[data-ratio="16x9"] .vf-card.scheme .vf-name { font-size: 19px; line-height: 1.15; }
 .vf-card.scheme .vf-strike i { transform: rotate(-3deg); }
 
 /* ---- captions ---- */
 .vf-caps { position: absolute; z-index: 4; pointer-events: none; }
-.vf-cap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; opacity: 0; }
+.vf-cap { text-shadow: 0 2px 18px rgba(0,0,0,.55); position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; opacity: 0; }
 .vf-eyebrow { font-size: 20px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 14px; }
 .vf-title { text-wrap: balance; font-family: 'VF Fraunces', Georgia, serif; font-weight: 500; font-size: 60px; line-height: 1.08; color: var(--cream); letter-spacing: -.01em; }
 .vf-accent { display: block; font-style: italic; color: var(--gold-bright); }
@@ -115,3 +115,12 @@
   border: 1px solid rgba(201,169,97,.7); background: rgba(18,22,58,.7); color: #E0C078; font-size: 16px; cursor: pointer; }
 .vf.rendering .vf-ctrl { display: none; }
 @media (prefers-reduced-motion: reduce) { .vf-ctrl { display: none; } }
+
+/* the client's photo + name, opening and closing the story */
+.vf-who { text-shadow: 0 2px 14px rgba(0,0,0,.75); display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.vf-who img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold-bright); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+.vf-who b { display: block; font-family: 'VF Fraunces', Georgia, serif; font-weight: 500; font-size: 28px; color: var(--cream); }
+.vf-who span { display: block; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-bright); margin-top: 2px; }
+.vf[data-ratio="9x16"] .vf-who img { width: 96px; height: 96px; }
+.vf[data-ratio="9x16"] .vf-who b { font-size: 34px; }
+.vf[data-ratio="9x16"] .vf-who, .vf[data-ratio="4x5"] .vf-who { text-align: left; }

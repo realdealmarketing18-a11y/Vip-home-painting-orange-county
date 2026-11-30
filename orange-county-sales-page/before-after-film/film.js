@@ -69,7 +69,7 @@
     this.wipe = el('div', 'vf-wipe', house);
     this.baL = el('div', 'vf-ba l', house, 'Before'); this.baR = el('div', 'vf-ba r', house, 'After');
     this.chip = el('div', 'vf-chip', house, 'Before');
-    if (story.illustrative) el('div', 'vf-tag', house, 'Illustrative homeowner');
+    if (story.tag) el('div', 'vf-tag', house, esc(story.tag));
 
     // option trays
     this.trays = s.map(function (step, i) {
@@ -88,8 +88,13 @@
 
     // captions
     var caps = el('div', 'vf-caps', stage); place(caps, L.caps);
-    function cap(a, b, eyebrow, title, accent, meta, sub) {
+    function cap(a, b, eyebrow, title, accent, meta, sub, who) {
       var c = el('div', 'vf-cap', caps);
+      if (who && story.client) {
+        var w = el('div', 'vf-who', c);
+        el('img', '', w).src = base + story.client.photo;
+        el('div', '', w, '<b>' + esc(story.client.name) + '</b><span>' + esc(story.client.place) + '</span>');
+      }
       if (eyebrow) el('div', 'vf-eyebrow', c, esc(eyebrow));
       el('div', 'vf-title', c, esc(title) + (accent ? '<span class="vf-accent">' + esc(accent) + '</span>' : ''));
       if (meta) el('div', 'vf-meta', c, esc(meta));
@@ -98,13 +103,13 @@
     }
     var ch = function (i) { return s[i].options[s[i].options.findIndex(function (o) { return o.chosen; })]; };
     this.caps = [
-      cap(.3, 3.15, story.place, story.hook.line, story.hook.accent),
-      cap(3.35, 5.95, 'Custom Visualization Service', story.turn.line, story.turn.accent),
+      cap(.3, 3.15, null, story.hook.line, story.hook.accent, null, null, true),
+      cap(3.35, 5.95, story.turn.eyebrow, story.turn.line, story.turn.accent),
       cap(6.1, 8.75, 'Step 1 · ' + s[0].name, s[0].ask, null, null, s[0].askSub),
       cap(8.95, 11.35, 'Step 1 · ' + s[0].name, ch(0).name, null, ch(0).meta, s[0].why)
     ];
     for (var k = 1; k < 4; k++) this.caps.push(cap(STEP_AT[k] + .1, (STEP_AT[k + 1] || HOME_AT) - .15, 'Step ' + s[k].n + ' · ' + s[k].name, ch(k).name, null, null, s[k].why));
-    this.caps.push(cap(HOME_AT + 1.3, CTA_AT - .1, story.home.eyebrow, story.home.line, story.home.accent));
+    this.caps.push(cap(HOME_AT + 1.3, CTA_AT - .1, story.home.eyebrow, story.home.line, story.home.accent, null, null, true));
 
     // flyer + burst
     this.flyer = el('div', 'vf-flyer', stage);
@@ -117,7 +122,7 @@
     el('div', 's', cta, esc(story.cta.sub));
     el('div', 'p', cta, esc(story.phone));
     el('div', 'w', cta, esc(story.site));
-    if (story.illustrative) el('div', 'fine', cta, 'Illustrative homeowner. Images are visualizations of one home.');
+    if (story.fine) el('div', 'fine', cta, esc(story.fine));
 
     this.fit(); window.addEventListener('resize', function () { self.fit(); });
   }
