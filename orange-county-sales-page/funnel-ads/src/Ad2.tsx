@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { BlurWords, Beat, OptinList, C, Chip, ClientCard, E, Eyebrow, IMG, PaintCan, Photo, SERIF, SfxTrack, Stage, Tag, bz, lerp, mulberry32, schemeImg, seg } from './lib';
+import { BlurWords, Beat, OptinList, C, Chip, ClientCard, E, IMG, PaintCan, Photo, SERIF, SfxTrack, Stage, Tag, bz, lerp, mulberry32, schemeImg, seg } from './lib';
 
 // marker stroke: variable-width wobbly band, rising left-low to right-high
 const strokePath = (seed: number) => {
@@ -16,22 +16,22 @@ const strokePath = (seed: number) => {
 const STROKE = strokePath(7);
 
 // B1 · typography/marker-underline-title
-const TITLE = ['See', 'why', 'the', 'Gallaghers', 'skipped', 'the', 'guesswork', 'and', 'got', 'visual', 'clarity', 'in\u00a0minutes.'];
+const TITLE = ['They', 'skipped', 'the', 'guesswork.'];
 const Underline: React.FC = () => {
   const f = useCurrentFrame();
-  const p = seg(f, 32, 46, E.outCubic);
+  const p = seg(f, 20, 34, E.outCubic);
   return (
     <AbsoluteFill>
       <div style={{ position: 'absolute', left: 60, top: 820, width: 960, height: 700, borderRadius: 18, overflow: 'hidden', border: '1.5px solid rgba(201,169,97,.5)', boxShadow: '0 30px 80px rgba(0,0,0,.5)', opacity: seg(f, 0, 12) }}>
-        <Photo src={IMG.after} w={960} h={700} zoom={lerp(f / 120, 1.0, 1.07)} />
+        <Photo src={IMG.after} w={960} h={700} zoom={lerp(f / 90, 1.0, 1.07)} />
         <Chip gold style={{ left: 22, top: 22 }}>After</Chip>
         <Tag />
       </div>
       <div style={{ position: 'absolute', left: 90, top: 180, opacity: seg(f, 0, 12) }}><ClientCard /></div>
-      <div style={{ position: 'absolute', left: 90, top: 340, width: 920, fontFamily: SERIF, fontWeight: 500, fontSize: 80, lineHeight: 1.12, letterSpacing: '-.01em', textWrap: 'balance' } as React.CSSProperties}>
+      <div style={{ position: 'absolute', left: 90, top: 340, width: 920, fontFamily: SERIF, fontWeight: 500, fontSize: 104, lineHeight: 1.1, letterSpacing: '-.01em', textWrap: 'balance' } as React.CSSProperties}>
         {TITLE.map((w, i) => {
           const q = seg(f, i * 1.2, i * 1.2 + 10, E.outCubic);
-          const isKey = w === 'guesswork';
+          const isKey = w.startsWith('guesswork');
           return (
             <span key={i} style={{ display: 'inline-block', position: 'relative', marginRight: '0.24em', opacity: q, transform: `translateY(${(1 - q) * 28}px)`, color: isKey ? C.goldB : C.cream, fontStyle: isKey ? 'italic' : 'normal' }}>
               {isKey && (
@@ -73,10 +73,8 @@ const SchemeTile: React.FC<{ k: number; f: number }> = ({ k, f }) => {
   return (
     <div style={{ position: 'absolute', inset: 0, borderRadius: 14, overflow: 'hidden', background: C.ink, border: `${pick > 0 ? 4 : 1.5}px solid ${pick > 0 ? C.goldB : 'rgba(201,169,97,.45)'}`, boxShadow: pick > 0 ? '0 0 46px rgba(224,192,120,.45)' : '0 18px 40px rgba(0,0,0,.4)' }}>
       <Photo src={schemeImg(c.id)} w={TW} h={TH} />
-      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: '40px 18px 14px', background: 'linear-gradient(rgba(12,15,40,0), rgba(12,15,40,.9))', fontFamily: SERIF, fontWeight: 500, fontSize: 30, lineHeight: 1.1 }}>{c.name}</div>
-      {!c.chosen && <div style={{ position: 'absolute', inset: 0, background: 'rgba(12,15,40,.72)', opacity: strike, display: 'grid', placeItems: 'center' }}>
-        <div style={{ padding: '6px 14px', fontSize: 24, fontWeight: 600, background: 'rgba(18,22,58,.96)', borderRadius: 8 }}>Not the one</div>
-      </div>}
+      {c.chosen && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: '40px 18px 14px', background: 'linear-gradient(rgba(12,15,40,0), rgba(12,15,40,.9))', fontFamily: SERIF, fontWeight: 500, fontSize: 30, lineHeight: 1.1, opacity: pick }}>{c.name}</div>}
+      {!c.chosen && <div style={{ position: 'absolute', inset: 0, background: 'rgba(12,15,40,.72)', opacity: strike }} />}
       {c.chosen && <div style={{ position: 'absolute', right: 16, top: 16, width: 56, height: 56, borderRadius: '50%', background: C.goldB, color: C.navy, display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 30, opacity: Math.min(1, pick), transform: `scale(${pick})` }}>✓</div>}
     </div>
   );
@@ -88,9 +86,9 @@ const Deal: React.FC = () => {
   return (
     <AbsoluteFill>
       <div style={{ position: 'absolute', left: 90, top: 150, width: 920 }}>
-        <Eyebrow>Before, then 4 of their 11 schemes</Eyebrow>
-        <BlurWords t={f} t0={0} t1={28} text="The one out of 11 that ended the debate" dy={30}
-          style={{ marginTop: 14, fontFamily: SERIF, fontWeight: 500, fontSize: 64, lineHeight: 1.1 }} />
+        <BlurWords t={f} t0={0} t1={28} text="The one that ended the debate." dy={30}
+          style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 76, lineHeight: 1.08 }}
+          wordStyle={(i) => (i >= 4 ? { fontStyle: 'italic', color: C.goldB } : {})} />
       </div>
       <div style={{ position: 'absolute', left: 60, top: 390, width: 960, height: 340, borderRadius: 16, overflow: 'hidden', border: '1.5px solid rgba(201,169,97,.5)', opacity: bi, transform: `translateY(${(1 - bi) * 24}px)` }}>
         <Photo src={IMG.before} w={960} h={340} zoom={lerp(f / 135, 1, 1.05)} />
@@ -126,15 +124,14 @@ const DETAILS = [
   { src: IMG.cedar, name: 'Cedar garage + limestone pillars' },
 ];
 const Stack: React.FC = () => {
-  const f = useCurrentFrame(); const t = f / 120;
+  const f = useCurrentFrame(); const t = f / 90;
   const fan = seg(t, 0.07, 0.3, E.inOutCubic);
   const order = [0, 2, 1];
   return (
     <AbsoluteFill>
       <div style={{ position: 'absolute', left: 90, top: 170, width: 920 }}>
-        <Eyebrow>Then the finishing choices</Eyebrow>
-        <BlurWords t={f} t0={2} t1={30} text="Every detail," dy={30} style={{ marginTop: 16, fontFamily: SERIF, fontWeight: 500, fontSize: 74, lineHeight: 1.1 }} />
-        <BlurWords t={f} t0={16} t1={46} text="seen on their own house first." dy={30} style={{ fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: 74, lineHeight: 1.1, color: C.goldB }} />
+        <BlurWords t={f} t0={2} t1={30} text="Every detail," dy={30} style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 96, lineHeight: 1.1 }} />
+        <BlurWords t={f} t0={16} t1={46} text="seen first." dy={30} style={{ fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: 96, lineHeight: 1.1, color: C.goldB }} />
       </div>
       <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, perspective: 900 }}>
         {order.map((i) => {
@@ -142,19 +139,13 @@ const Stack: React.FC = () => {
           const inT = seg(t, i * 0.02, 0.16 + i * 0.02);
           const y = lerp(E.spring(inT, 0.3), 360, 0);
           return (
-            <div key={i} style={{ position: 'absolute', left: 540 - 200, top: 700, width: 400, height: 300, borderRadius: 16, overflow: 'hidden', border: '2px solid rgba(224,192,120,.7)', boxShadow: '0 24px 60px rgba(0,0,0,.55)', opacity: Math.min(1, inT * 4), transformOrigin: '50% 130%', transform: `translate3d(${k * 268 * fan}px, ${y}px, ${-10 * Math.abs(k) * fan}px) rotate(${k * 6 * fan}deg)` }}>
-              <Photo src={d(i).src} w={400} h={300} />
+            <div key={i} style={{ position: 'absolute', left: 540 - 230, top: 800, width: 460, height: 345, borderRadius: 16, overflow: 'hidden', border: '2px solid rgba(224,192,120,.7)', boxShadow: '0 24px 60px rgba(0,0,0,.55)', opacity: Math.min(1, inT * 4), transformOrigin: '50% 130%', transform: `translate3d(${k * 285 * fan}px, ${y}px, ${-10 * Math.abs(k) * fan}px) rotate(${k * 6 * fan}deg)` }}>
+              <Photo src={d(i).src} w={460} h={345} />
             </div>
           );
         })}
       </div>
-      <div style={{ position: 'absolute', left: 90, top: 1170, width: 900, display: 'flex', flexDirection: 'column', gap: 14 }}>
-        {DETAILS.map((x, i) => {
-          const q = seg(f, 50 + i * 6, 62 + i * 6, E.outCubic);
-          return <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 36, opacity: q, transform: `translateX(${(1 - q) * -30}px)` }}><span style={{ width: 14, height: 14, borderRadius: '50%', background: C.goldB, flex: 'none' }} />{x.name}</div>;
-        })}
-      </div>
-      <div style={{ position: 'absolute', left: 60, width: 960, top: 1420, textAlign: 'center', fontSize: 21, color: 'rgba(245,239,226,.8)', opacity: 1 }}>{"Rendered visualizations of the Gallaghers' project"}</div>
+      <div style={{ position: 'absolute', left: 60, width: 960, top: 1330, textAlign: 'center', fontSize: 21, color: 'rgba(245,239,226,.8)', opacity: 1 }}>{"Rendered visualizations of the Gallaghers' project"}</div>
     </AbsoluteFill>
   );
 };
@@ -169,11 +160,11 @@ const Blinds: React.FC = () => {
   return (
     <AbsoluteFill>
       <div style={{ position: 'absolute', left: 90, top: 170, width: 920 }}>
-        <BlurWords t={f} t0={0} t1={26} text="What a paint chip can't show you," dy={30} style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 68, lineHeight: 1.12 }} />
-        <BlurWords t={f} t0={12} t1={34} text="their own house did." dy={30} style={{ fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: 68, lineHeight: 1.12, color: C.goldB }} />
+        <BlurWords t={f} t0={0} t1={26} text="A paint chip can't" dy={30} style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 92, lineHeight: 1.12 }} />
+        <BlurWords t={f} t0={12} t1={34} text="show you this." dy={30} style={{ fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: 92, lineHeight: 1.12, color: C.goldB }} />
       </div>
       <div style={{ position: 'absolute', left: 60, top: 560, width: W, height: H, borderRadius: 18, overflow: 'hidden', border: '1.5px solid rgba(201,169,97,.5)', boxShadow: '0 30px 80px rgba(0,0,0,.5)', background: C.ink }}>
-        {done ? <Photo src={IMG.after} w={W} h={H} zoom={lerp(seg(f, 40, 105), 1, 1.04)} /> : Array.from({ length: N }).map((_, i) => {
+        {done ? <Photo src={IMG.after} w={W} h={H} zoom={lerp(seg(f, 40, 90), 1, 1.04)} /> : Array.from({ length: N }).map((_, i) => {
           const p = ease(seg(f, START + i * 2, START + i * 2 + 10));
           return (
             <div key={i} style={{ position: 'absolute', left: i * SW, top: 0, width: SW, height: H, overflow: 'hidden' }}>
@@ -191,54 +182,51 @@ const Blinds: React.FC = () => {
         <Chip gold style={{ left: 22, top: 22, opacity: seg(f, 40, 48) }}>After</Chip>
         <Tag />
       </div>
-      <div style={{ position: 'absolute', left: 90, top: 1410, fontSize: 30, color: 'rgba(245,239,226,.9)', opacity: seg(f, 52, 64) }}>Alabaster SW 7008 · Urbane Bronze SW 7048</div>
     </AbsoluteFill>
   );
 };
 
 // B5 · ui-entrance/list-reveal (opt-in page: subheadline + fascination bullets)
 const BULLETS = [
-  'The one image that gave them total color confidence — and ended the debate: Coastal Organic Compound',
-  "What a paint chip can't show you, but their own house did",
-  'How they picked from 11 without second-guessing',
-  'Before, after and the exact combo: Alabaster SW 7008 + Urbane Bronze SW 7048, with bronze geometric lanterns, a wood-slat entry, a cedar garage door and limestone pillars',
+  'The image that ended the debate',
+  "What a chip can't show you",
+  'Their exact colors and details',
 ];
-const LIST_DUR = 240;
+const LIST_DUR = 180;
 const List: React.FC = () => (
-  <OptinList dur={LIST_DUR} bullets={BULLETS} marker="check"
-    head="Our Complimentary Custom Color Scheme Visualization took the guesswork out."
-    rest="Here's what it revealed – and the one they chose."
-    cta="Get your complimentary Custom Color Scheme Visualization" />
+  <OptinList dur={LIST_DUR} bullets={BULLETS}
+    head={<>Guesswork, <span style={{ fontStyle: 'italic', color: C.goldB }}>gone.</span></>}
+    rest="One complimentary visualization."
+    cta="Get your complimentary visualization" />
 );
-export const AD2_DUR = 480 + LIST_DUR;
+export const AD2_DUR = 390 + LIST_DUR;
 
 export const Ad2Curiosity: React.FC = () => (
   <Stage>
-    <Beat from={0} dur={120} fadeIn={0}><Underline /></Beat>
-    <Beat from={120} dur={135}><Deal /></Beat>
-    <Beat from={255} dur={120}><Stack /></Beat>
-    <Beat from={375} dur={105}><Blinds /></Beat>
-    <Beat from={480} dur={LIST_DUR}><List /></Beat>
+    <Beat from={0} dur={90} fadeIn={0}><Underline /></Beat>
+    <Beat from={90} dur={120}><Deal /></Beat>
+    <Beat from={210} dur={90}><Stack /></Beat>
+    <Beat from={300} dur={90}><Blinds /></Beat>
+    <Beat from={390} dur={LIST_DUR}><List /></Beat>
     <SfxTrack list={[
-      { from: 31, src: 'marker-pen-line', volume: 0.5, dur: 24 },
-      { from: 120, src: 'swoosh-quick', volume: 0.4, dur: 25 },
-      { from: 134, src: 'paper-slice-quick', volume: 0.45, dur: 12 },
-      { from: 142, src: 'paper-slice-quick', volume: 0.45, dur: 12 },
-      { from: 150, src: 'paper-slice-quick', volume: 0.45, dur: 12 },
-      { from: 158, src: 'paper-slice-quick', volume: 0.45, dur: 12 },
-      { from: 186, src: 'paper-move-quick', volume: 0.3, dur: 20 },
-      { from: 198, src: 'paper-move-quick', volume: 0.3, dur: 20 },
-      { from: 208, src: 'switch-click-quick', volume: 0.55, dur: 30 },
-      { from: 255, src: 'whoosh-fast', volume: 0.35, dur: 40 },
-      { from: 274, src: 'paper-slide', volume: 0.35, dur: 30 },
-      { from: 397, src: 'sweep-fast', volume: 0.4, dur: 40 },
-      { from: 441, src: 'sparkle-touch', volume: 0.28, dur: 39 },
-      { from: 480, src: 'sweep-fast', volume: 0.3, dur: 40 },
-      { from: 514, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
-      { from: 530, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
-      { from: 546, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
-      { from: 562, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
-      { from: 596, src: 'sparkle-touch', volume: 0.28, dur: 39 },
+      { from: 19, src: 'marker-pen-line', volume: 0.5, dur: 24 },
+      { from: 90, src: 'swoosh-quick', volume: 0.4, dur: 25 },
+      { from: 104, src: 'paper-slice-quick', volume: 0.45, dur: 12 },
+      { from: 112, src: 'paper-slice-quick', volume: 0.45, dur: 12 },
+      { from: 120, src: 'paper-slice-quick', volume: 0.45, dur: 12 },
+      { from: 128, src: 'paper-slice-quick', volume: 0.45, dur: 12 },
+      { from: 156, src: 'paper-move-quick', volume: 0.3, dur: 20 },
+      { from: 168, src: 'paper-move-quick', volume: 0.3, dur: 20 },
+      { from: 178, src: 'switch-click-quick', volume: 0.55, dur: 30 },
+      { from: 210, src: 'whoosh-fast', volume: 0.35, dur: 40 },
+      { from: 229, src: 'paper-slide', volume: 0.35, dur: 30 },
+      { from: 322, src: 'sweep-fast', volume: 0.4, dur: 40 },
+      { from: 362, src: 'sparkle-touch', volume: 0.28, dur: 28 },
+      { from: 390, src: 'sweep-fast', volume: 0.3, dur: 40 },
+      { from: 420, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
+      { from: 432, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
+      { from: 444, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
+      { from: 470, src: 'sparkle-touch', volume: 0.28, dur: 39 },
     ]} />
   </Stage>
 );

@@ -154,39 +154,36 @@ export const BlurWords: React.FC<{ text: string; t: number; t0: number; t1: numb
   };
 
 // ui-entrance/list-reveal, laid out like the opt-in page: subheadline over fascination bullets, then the offer
-export const OptinList: React.FC<{ dur: number; head: React.ReactNode; rest: string; bullets: string[]; marker?: 'num' | 'check'; cta?: string; eyebrow?: string }> = ({ dur, head, rest, bullets, marker = 'num', cta, eyebrow }) => {
+export const OptinList: React.FC<{ dur: number; head: React.ReactNode; rest: string; bullets: string[]; marker?: 'num' | 'check'; cta?: string; eyebrow?: string }> = ({ dur, head, rest, bullets, cta }) => {
   const f = useCurrentFrame(); const t = f / dur;
   const hi = seg(f, 0, 16, E.outCubic);
   const ri = seg(f, 10, 28, E.outCubic);
+  const B0 = 30, BS = 12, CT = B0 + bullets.length * BS + 14;
   return (
     <AbsoluteFill>
-      <div style={{ position: 'absolute', left: 60, top: 110, width: 960, height: 400, borderRadius: 18, overflow: 'hidden', border: '1.5px solid rgba(201,169,97,.5)' }}>
-        <Photo src={IMG.after} w={960} h={400} zoom={lerp(t, 1.04, 1.1)} />
-        <Chip gold style={{ left: 22, top: 22 }}>After</Chip>
+      <div style={{ position: 'absolute', left: 60, top: 110, width: 960, height: 640, borderRadius: 18, overflow: 'hidden', border: '1.5px solid rgba(201,169,97,.5)' }}>
+        <Photo src={IMG.after} w={960} h={640} zoom={lerp(t, 1.03, 1.09)} />
         <Tag />
       </div>
-      <div style={{ position: 'absolute', left: 60, top: 548, width: 960, display: 'flex', flexDirection: 'column' }}>
-        <div style={{ paddingLeft: 24, paddingRight: 24, opacity: hi, transform: `translateY(${(1 - hi) * 22}px)` }}>
-          {eyebrow && <Eyebrow style={{ marginBottom: 12, fontSize: 23 }}>{eyebrow}</Eyebrow>}
-          <div style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 60, lineHeight: 1.1, textWrap: 'balance' } as React.CSSProperties}>{head}</div>
-        </div>
-        <div style={{ paddingLeft: 24, paddingRight: 24, marginTop: 14, fontSize: 34, lineHeight: 1.3, color: 'rgba(245,239,226,.9)', opacity: ri, transform: `translateY(${(1 - ri) * 18}px)`, textWrap: 'pretty' } as React.CSSProperties}>{rest}</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 30 }}>
+      <div style={{ position: 'absolute', left: 90, top: 810, width: 900 }}>
+        <div style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 80, lineHeight: 1.06, letterSpacing: '-.01em', opacity: hi, transform: `translateY(${(1 - hi) * 22}px)`, textWrap: 'balance' } as React.CSSProperties}>{head}</div>
+        <div style={{ marginTop: 14, fontSize: 40, lineHeight: 1.25, color: 'rgba(245,239,226,.88)', opacity: ri, transform: `translateY(${(1 - ri) * 18}px)` }}>{rest}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 22, marginTop: 50 }}>
           {bullets.map((b, i) => {
-            const c = 34 + i * 16;
-            const p = seg(f, c, c + 16, E.outBack);
+            const c = B0 + i * BS;
+            const p = seg(f, c, c + 14, E.outBack);
             return (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 22, padding: '18px 26px', borderRadius: 14, background: 'rgba(18,22,58,.92)', border: '1.5px solid rgba(201,169,97,.45)', fontSize: 33, lineHeight: 1.24, opacity: Math.min(1, p * 1.4), transform: `translateY(${(1 - p) * 26}px) scale(${0.84 + Math.min(1.04, p) * 0.16})`, transformOrigin: '50% 50%' }}>
-                <div style={{ flex: 'none', width: 46, height: 46, borderRadius: '50%', background: C.goldB, color: C.navy, display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 23 }}>{marker === 'num' ? i + 1 : '✓'}</div>
-                <div style={{ textWrap: 'pretty' } as React.CSSProperties}>{b}</div>
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 24, fontSize: 42, lineHeight: 1.15, whiteSpace: 'nowrap', opacity: Math.min(1, p * 1.4), transform: `translateX(${(1 - Math.min(1, p)) * -40}px)` }}>
+                <div style={{ flex: 'none', width: 40, height: 40, borderRadius: '50%', background: C.goldB, color: C.navy, display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 22, transform: `scale(${p})` }}>✓</div>
+                <div>{b}</div>
               </div>
             );
           })}
         </div>
       </div>
-      <div style={{ position: 'absolute', left: 90, width: 900, top: 1468, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, textAlign: 'center' }}>
-        {cta && <div style={{ fontSize: 31, lineHeight: 1.25, color: C.cream, opacity: seg(f, 110, 124), textWrap: 'balance' } as React.CSSProperties}>{cta}</div>}
-        <div style={{ fontSize: 30, letterSpacing: '.06em', color: C.goldB, opacity: seg(f, 116, 130) }}>VIP Home Painting · {PHONE}</div>
+      <div style={{ position: 'absolute', left: 90, width: 900, top: 1560, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
+        {cta && <div style={{ fontFamily: SERIF, fontSize: 46, fontWeight: 500, color: C.cream, opacity: seg(f, CT, CT + 14) }}>{cta}</div>}
+        <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: '.04em', color: C.goldB, opacity: seg(f, CT + 6, CT + 20) }}>{PHONE}</div>
       </div>
     </AbsoluteFill>
   );

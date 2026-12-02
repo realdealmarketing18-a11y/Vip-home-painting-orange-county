@@ -1,97 +1,61 @@
 import React from 'react';
 import { AbsoluteFill, Img, useCurrentFrame } from 'remotion';
-import { BlurWords, Beat, OptinList, C, Chip, ClientCard, E, Eyebrow, IMG, PaintCan, Photo, SCHEMES, SERIF, SfxTrack, Stage, Tag, lerp, schemeImg, seg } from './lib';
+import { BlurWords, Beat, OptinList, C, Chip, ClientCard, E, IMG, PaintCan, Photo, SCHEMES, SERIF, SfxTrack, Stage, Tag, lerp, schemeImg, seg } from './lib';
 
-// B1 · camera/depth-layer-moves (multiplane) + typography/blur-slide
-const Hook: React.FC = () => {
+// B1 · storyboard showcase: hero frame + grid of their 11 schemes, then chip-grid-single-select-blackout
+const HX = 60, HY = 470, HW = 960, HH = 520;
+const GX = 60, GY = 1050, COLS = 4, GAP = 12, TW = (960 - GAP * 3) / 4, TH = 150;
+const CHOSEN = 10, SEL = 120;
+const Production: React.FC = () => {
   const f = useCurrentFrame();
-  const d = seg(f, 6, 118, E.inOutCubic);
+  const t1 = seg(f, 0, 14, E.outCubic), swap = seg(f, SEL + 6, SEL + 20, E.inOutCubic);
+  const dim = seg(f, SEL + 4, SEL + 16), hero = seg(f, SEL + 16, SEL + 32, E.inOutCubic);
+  const pr = seg(f, SEL, SEL + 10);
+  const cans = seg(f, SEL + 30, SEL + 46, E.outBack);
   return (
     <AbsoluteFill>
-      <div style={{ position: 'absolute', inset: -120, transform: `translateX(${-80 * d}px)` }}>
-        <Photo src={IMG.before} w={1320} h={2160} pan={0.5} style={{ filter: 'blur(30px) brightness(.38) saturate(.8)' }} />
+      <div style={{ position: 'absolute', left: 60, width: 960, top: 150, textAlign: 'center' }}>
+        <div style={{ position: 'relative', height: 200 }}>
+          <div style={{ position: 'absolute', inset: 0, opacity: 1 - swap }}>
+            <BlurWords t={f} t0={0} t1={34} text="The Gallaghers saw 11 color schemes." dy={30}
+              style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 80, lineHeight: 1.08, textWrap: 'balance' } as React.CSSProperties} />
+          </div>
+          <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', opacity: swap, transform: `translateY(${(1 - swap) * 24}px)` }}>
+            <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: 112, color: C.goldB }}>They kept one.</div>
+          </div>
+        </div>
+        <div style={{ marginTop: 14, fontSize: 26, fontWeight: 600, letterSpacing: '.22em', textTransform: 'uppercase', color: C.goldB, opacity: t1 }}>VIP Home Painting × The Gallaghers</div>
       </div>
-      <AbsoluteFill style={{ background: 'linear-gradient(to bottom, rgba(18,22,58,.92) 0%, rgba(18,22,58,.55) 40%, rgba(18,22,58,.2) 100%)' }} />
-      <div style={{ position: 'absolute', left: 60, top: 760, width: 960, height: 860, borderRadius: 18, overflow: 'hidden', border: '1.5px solid rgba(201,169,97,.5)', boxShadow: '0 30px 80px rgba(0,0,0,.5)' }}>
-        <Photo src={IMG.before} w={960} h={860} pan={lerp(d, 0.18, 0.58)} />
-        <Chip style={{ left: 22, top: 22 }}>Before</Chip>
-        <Tag />
+      <div style={{ position: 'absolute', left: HX, top: HY, width: HW, height: HH, borderRadius: 18, overflow: 'hidden', border: `2px solid ${C.gold}`, boxShadow: '0 30px 80px rgba(0,0,0,.5)', opacity: t1 }}>
+        <Photo src={IMG.before} w={HW} h={HH} zoom={lerp(f / 240, 1, 1.06)} />
+        <div style={{ position: 'absolute', inset: 0, opacity: hero }}><Photo src={IMG.after} w={HW} h={HH} zoom={lerp(f / 240, 1, 1.06)} /></div>
+        <div style={{ position: 'absolute', left: 30, bottom: 26, fontSize: 40, letterSpacing: '.12em', color: C.cream, textShadow: '0 2px 12px rgba(0,0,0,.6)', opacity: 1 - hero }}>BEFORE</div>
+        <div style={{ position: 'absolute', left: 30, bottom: 26, fontSize: 40, letterSpacing: '.12em', color: C.goldB, textShadow: '0 2px 12px rgba(0,0,0,.6)', opacity: hero }}>AFTER</div>
+        <Tag style={{ opacity: hero }} />
       </div>
-      <div style={{ position: 'absolute', left: 90, top: 190, opacity: 1, transform: `translateX(${(1 - seg(f, 0, 40, E.outCubic)) * 220}px)` }}>
-        <ClientCard />
+      <div style={{ position: 'absolute', left: HX + HW - 150, top: HY - 70, opacity: t1 }}>
+        <Img src={IMG.avatar} style={{ width: 150, height: 150, borderRadius: '50%', objectFit: 'cover', border: `4px solid ${C.goldB}`, boxShadow: '0 10px 30px rgba(0,0,0,.5)' }} />
       </div>
-      <BlurWords t={f} t0={8} t1={62} text="The Gallaghers saw their house in 11 color schemes."
-        style={{ position: 'absolute', left: 90, top: 340, width: 920, fontFamily: SERIF, fontWeight: 500, fontSize: 76, lineHeight: 1.1, letterSpacing: '-.01em' }} />
-      <BlurWords t={f} t0={54} t1={90} text="They eliminated ten."
-        style={{ position: 'absolute', left: 90, top: 600, width: 920, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: 82, color: C.goldB }} />
-    </AbsoluteFill>
-  );
-};
-
-// B2 · interaction/chip-grid-single-select-blackout
-const GX = 60, GY = 470, GW = 960, TW = (960 - 32) / 3, TH = 220, GAP = 16;
-const tileRect = (i: number) => {
-  const r = Math.floor(i / 3), c = i % 3;
-  if (r === 3) { const x0 = GX + (GW - (2 * TW + GAP)) / 2; return { x: x0 + c * (TW + GAP), y: GY + r * (TH + GAP) }; }
-  return { x: GX + c * (TW + GAP), y: GY + r * (TH + GAP) };
-};
-const CHOSEN = 10;
-const Grid: React.FC = () => {
-  const f = useCurrentFrame();
-  const t = f / 150;
-  const FS = 0.38;
-  const dim = seg(t, FS + 0.008, FS + 0.04);
-  const gone = seg(t, FS + 0.24, FS + 0.28);
-  const lift = seg(t, FS + 0.24, FS + 0.36, E.inOutCubic);
-  const pr = seg(t, FS, FS + 0.06);
-  const flash = f === Math.round(FS * 150) ? 1 : 0;
-  const after = seg(f, 112, 126, E.outCubic);
-  return (
-    <AbsoluteFill>
-      <div style={{ position: 'absolute', left: 90, top: 160, width: 920, opacity: 1 - gone * 0.0 }}>
-        <Eyebrow>Every scheme, on their house</Eyebrow>
-        <BlurWords t={f} t0={0} t1={34} text="11 schemes. One house. Theirs." dy={34}
-          style={{ marginTop: 18, fontFamily: SERIF, fontWeight: 500, fontSize: 74, lineHeight: 1.08 }}
-          wordStyle={(i) => (i === 4 ? { fontStyle: 'italic', color: C.goldB } : {})} />
-      </div>
-      {SCHEMES.map((s, i) => {
-        const { x, y } = tileRect(i);
-        const pin = seg(t, i * 0.02, 0.07 + i * 0.02, E.outCubic);
-        if (i !== CHOSEN) {
-          const op = pin * lerp(dim, 1, 0.18) * (1 - gone);
-          return (
-            <div key={s.id} style={{ position: 'absolute', left: x, top: y, width: TW, height: TH, borderRadius: 12, overflow: 'hidden', opacity: op, transform: `scale(${lerp(pin, 0.92, 1)})`, border: '1px solid rgba(201,169,97,.45)' }}>
-              <Photo src={schemeImg(s.id)} w={TW} h={TH} />
-              <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: '22px 12px 8px', fontSize: 19, fontWeight: 600, background: 'linear-gradient(to top, rgba(12,15,40,.92), rgba(12,15,40,0))' }}>{s.name}</div>
-            </div>
-          );
-        }
-        const bx = lerp(lift, x, 60), by = lerp(lift, y, 470), bw = lerp(lift, TW, 960), bh = lerp(lift, TH, 540);
-        const sc = 1 + Math.sin(pr * Math.PI) * 0.04;
+      {Array.from({ length: 12 }).map((_, i) => {
+        const x = GX + (i % COLS) * (TW + GAP), y = GY + Math.floor(i / COLS) * (TH + GAP);
+        const c = 36 + i * 4; const pin = seg(f, c, c + 10, E.outBack);
+        const chosen = i === CHOSEN, count = i === 11;
+        const op = Math.min(1, pin * 1.3) * (chosen || count ? 1 : lerp(dim, 1, 0.16));
         return (
-          <div key={s.id} style={{ position: 'absolute', left: bx, top: by, width: bw, height: bh, borderRadius: lerp(lift, 12, 18), overflow: 'hidden', opacity: pin, transform: `scale(${sc})`, border: `${pr > 0 ? 4 : 1}px solid ${pr > 0 ? C.goldB : 'rgba(201,169,97,.45)'}`, boxShadow: pr > 0 ? '0 0 40px rgba(224,192,120,.45)' : 'none' }}>
-            <Photo src={schemeImg(s.id)} w={bw} h={bh} />
-            <div style={{ position: 'absolute', inset: 0, background: '#9a9a9a', opacity: flash * 0.6 }} />
-            <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: '22px 12px 8px', fontSize: 19, fontWeight: 600, opacity: 1 - seg(lift, 0, 0.25), background: 'linear-gradient(to top, rgba(12,15,40,.92), rgba(12,15,40,0))' }}>{s.name}</div>
-            <div style={{ position: 'absolute', right: 12, top: 12, width: lerp(lift, 40, 56), height: lerp(lift, 40, 56), borderRadius: '50%', background: C.goldB, color: C.navy, display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: lerp(lift, 22, 30), opacity: pr > 0 ? 1 : 0 }}>✓</div>
-            <Tag style={{ opacity: seg(lift, 0.6, 1) }} />
+          <div key={i} style={{ position: 'absolute', left: x, top: y, width: TW, height: TH, borderRadius: 10, overflow: 'hidden', opacity: op, transform: `scale(${lerp(Math.min(1, pin), 0.8, 1) * (chosen ? 1 + Math.sin(pr * Math.PI) * 0.08 : 1)})`, border: chosen && pr > 0 ? `4px solid ${C.goldB}` : '1px solid rgba(201,169,97,.4)', boxShadow: chosen && pr > 0 ? '0 0 36px rgba(224,192,120,.55)' : 'none', zIndex: chosen ? 3 : 1, background: count ? C.deep : C.ink }}>
+            {count ? (
+              <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center' }}>
+                <div><div style={{ fontFamily: SERIF, fontSize: 64, lineHeight: 1, color: C.goldB }}>11</div><div style={{ fontSize: 18, letterSpacing: '.2em', textTransform: 'uppercase', marginTop: 6 }}>schemes</div></div>
+              </div>
+            ) : <Photo src={schemeImg(SCHEMES[i].id)} w={TW} h={TH} />}
+            {chosen && <div style={{ position: 'absolute', right: 8, top: 8, width: 34, height: 34, borderRadius: '50%', background: C.goldB, color: C.navy, display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 20, opacity: pr > 0 ? 1 : 0 }}>✓</div>}
           </div>
         );
       })}
-      <div style={{ position: 'absolute', left: 60, width: 960, top: 1412, textAlign: 'center', fontSize: 21, color: 'rgba(245,239,226,.8)', opacity: 1 - gone }}>{"Rendered visualizations of the Gallaghers' project"}</div>
-      <div style={{ position: 'absolute', left: 60, top: 1040, width: 960, opacity: after, transform: `translateY(${(1 - after) * 30}px)` }}>
-        <div style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 58 }}>Coastal Organic Compound</div>
-        <div style={{ display: 'flex', gap: 48, marginTop: 34 }}>
-          {[['#EDE8DC', 'Alabaster', 'SW 7008'], ['#54504A', 'Urbane Bronze', 'SW 7048']].map(([c, n, code], k) => {
-            const pc = seg(f, 114 + k * 6, 128 + k * 6, E.outBack);
-            return (
-              <div key={code} style={{ display: 'flex', alignItems: 'center', gap: 22, transform: `scale(${lerp(pc, 0.6, 1)})`, opacity: pc, transformOrigin: '20% 50%' }}>
-                <PaintCan color={c} size={140} />
-                <div><div style={{ fontSize: 32, fontWeight: 600 }}>{n}</div><div style={{ fontSize: 26, color: C.goldB, letterSpacing: '.08em', marginTop: 4 }}>{code}</div></div>
-              </div>
-            );
-          })}
-        </div>
+      <div style={{ position: 'absolute', left: 60, width: 960, top: 1540, textAlign: 'center', fontSize: 21, color: 'rgba(245,239,226,.8)' }}>{"Rendered visualizations of the Gallaghers' project"}</div>
+      <div style={{ position: 'absolute', left: 60, width: 960, top: 1610, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20, opacity: Math.min(1, cans), transform: `translateY(${(1 - Math.min(1, cans)) * 20}px)` }}>
+        <PaintCan color="#EDE8DC" size={96} /><PaintCan color="#54504A" size={96} />
+        <div style={{ marginLeft: 10, fontSize: 30, lineHeight: 1.3 }}>Alabaster SW 7008<br />Urbane Bronze SW 7048</div>
       </div>
     </AbsoluteFill>
   );
@@ -112,9 +76,9 @@ const Slider: React.FC = () => {
   const W = 960, H = 820;
   return (
     <AbsoluteFill>
-      <BlurWords t={f} t0={2} t1={44} text="Discover how VIP Home Painting transformed the Gallaghers' Pelican Hill home." dy={30}
-        style={{ position: 'absolute', left: 90, top: 170, width: 920, fontFamily: SERIF, fontWeight: 500, fontSize: 62, lineHeight: 1.12 }}
-        wordStyle={(i) => (i >= 8 ? { color: C.goldB, fontStyle: 'italic' } : {})} />
+      <BlurWords t={f} t0={2} t1={44} text="Pelican Hill, transformed." dy={30}
+        style={{ position: 'absolute', left: 90, top: 260, width: 920, fontFamily: SERIF, fontWeight: 500, fontSize: 92, lineHeight: 1.08 }}
+        wordStyle={(i) => (i >= 2 ? { color: C.goldB, fontStyle: 'italic' } : {})} />
       <div style={{ position: 'absolute', left: 60, top: 560, width: W, height: H, borderRadius: 18, overflow: 'hidden', border: '1.5px solid rgba(201,169,97,.5)', boxShadow: '0 30px 80px rgba(0,0,0,.5)' }}>
         <Photo src={IMG.before} w={W} h={H} />
         <div style={{ position: 'absolute', inset: 0, clipPath: `inset(0 ${100 - x}% 0 0)` }}><Photo src={IMG.after} w={W} h={H} /></div>
@@ -130,40 +94,39 @@ const Slider: React.FC = () => {
 
 // B4 · ui-entrance/list-reveal (opt-in page: subheadline + fascination bullets)
 const BULLETS = [
-  'The one decision they made before a single brushstroke',
-  'The $1,000 mistake most homeowners make when choosing colors',
-  'How seeing 11 schemes on their own house made the choice clear',
-  'How the Gallaghers made their decision in 30 minutes',
+  'The $1,000 color mistake, avoided',
+  '11 schemes on their own house',
+  'Decided in 30 minutes',
 ];
-const LIST_DUR = 240;
+const LIST_DUR = 180;
 const List: React.FC = () => (
   <OptinList dur={LIST_DUR} bullets={BULLETS}
-    head={<>From overwhelm to <span style={{ fontStyle: 'italic', color: C.goldB }}>“WOW”</span></>}
-    rest="in one complimentary consultation – see how they avoided the #1 mistake homeowners make when choosing paint colors."
-    cta="Comment “VIP” and we'll show you what your house could look like in 30 minutes." />
+    head={<>From overwhelm to <span style={{ fontStyle: 'italic', color: C.goldB }}>“WOW.”</span></>}
+    rest="In one complimentary consultation."
+    cta="Comment “VIP”" />
 );
-export const AD1_DUR = 375 + LIST_DUR;
+export const AD1_DUR = 330 + LIST_DUR;
 
 export const Ad1Scroll: React.FC = () => (
   <Stage>
-    <Beat from={0} dur={120} fadeIn={0}><Hook /></Beat>
-    <Beat from={120} dur={150}><Grid /></Beat>
-    <Beat from={270} dur={105}><Slider /></Beat>
-    <Beat from={375} dur={LIST_DUR}><List /></Beat>
+    <Beat from={0} dur={240} fadeIn={0}><Production /></Beat>
+    <Beat from={240} dur={90}><Slider /></Beat>
+    <Beat from={330} dur={LIST_DUR}><List /></Beat>
     <SfxTrack list={[
       { from: 2, src: 'transition-soft', volume: 0.3, dur: 40 },
-      { from: 120, src: 'swoosh-quick', volume: 0.4, dur: 25 },
-      { from: 177, src: 'switch-click-quick', volume: 0.55, dur: 30 },
-      { from: 213, src: 'transition-soft', volume: 0.3, dur: 40 },
-      { from: 232, src: 'sparkle-touch', volume: 0.3, dur: 50 },
-      { from: 270, src: 'whoosh-fast', volume: 0.35, dur: 40 },
-      { from: 284, src: 'swoosh-quick', volume: 0.45, dur: 25 },
-      { from: 375, src: 'sweep-fast', volume: 0.3, dur: 40 },
-      { from: 409, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
-      { from: 425, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
-      { from: 441, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
-      { from: 457, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
-      { from: 491, src: 'sparkle-touch', volume: 0.28, dur: 39 },
+      { from: 36, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
+      { from: 52, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
+      { from: 68, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
+      { from: 120, src: 'switch-click-quick', volume: 0.55, dur: 30 },
+      { from: 136, src: 'transition-soft', volume: 0.3, dur: 40 },
+      { from: 152, src: 'sparkle-touch', volume: 0.3, dur: 50 },
+      { from: 240, src: 'whoosh-fast', volume: 0.35, dur: 40 },
+      { from: 254, src: 'swoosh-quick', volume: 0.45, dur: 25 },
+      { from: 330, src: 'sweep-fast', volume: 0.3, dur: 40 },
+      { from: 360, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
+      { from: 372, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
+      { from: 384, src: 'paper-slice-quick', volume: 0.3, dur: 12 },
+      { from: 410, src: 'sparkle-touch', volume: 0.28, dur: 39 },
     ]} />
   </Stage>
 );
