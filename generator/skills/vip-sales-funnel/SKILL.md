@@ -25,6 +25,7 @@ the specialist skill that owns it. You never skip a gate, and you never invent a
 | `generator/agents/copywriter/HEADLINE-FORMULAS.md` | Part 0 rules, allowed numbers, Part F ad formulas, kill test |
 | `generator/agents/copywriter/FUNNEL-3-STEP-ADS.md` | The 3 ad steps and what fails an ad |
 | `context/OFFER.md` · `context/BRAND-VOICE.md` | What we sell and how we sound |
+| `references/OFFER-GUARANTEE-LANDING.md` | Godfather offer, Power Guarantee, landing-page and consultation-offer rules (Sell Like Crazy notes) — read before writing any offer, CTA, guarantee or Step 3 ad |
 
 ---
 
@@ -141,6 +142,7 @@ Rules that hold for every ad:
 - Same client, same scheme, same additions, same keyword as the page. Never a different story.
 - Every claim in an ad already appears on the page. If it is not on the page, it is not in the ad.
 - Never run Step 3 to cold traffic.
+- Step 3's offer follows `references/OFFER-GUARANTEE-LANDING.md`: offer basics answered, real scarcity only, no guarantee until Fabian approves the wording.
 - Draft 10, kill 9 per step, write the reason for each kill (FUNNEL-3-STEP-ADS.md shows how).
 - Video: hand the Step 1 and Step 2 scripts to `vip-seedance-shotlist-director` → `SHOTLIST.html`.
 - No invented people, no star ratings, no review counts, no "free", no "AI".
