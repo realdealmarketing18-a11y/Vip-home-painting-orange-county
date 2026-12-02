@@ -498,7 +498,7 @@ done properly, **the offers almost write themselves.**
 
 | Where | The template asks | What blocks it | Status |
 |---|---|---|---|
-| §7 | Number of customers served | No verified project count; the 500-estates claim was already pulled | Lean on case studies and the visualization gap instead |
+| §7 | Number of customers served | **47 homes** is confirmed (Fabian, 2026-12-02); the 500-estates claim stays pulled | Use 47 homes, plus case studies and the visualization gap |
 | §9 | Social proof | 9 reviews, unconfirmed rating, `aggregateRating` banned | **Resolved** — use Suby's own "research statistics from credible sources": Findings 2, 6 and 7 are exactly that |
 | §13 · p170 | Dollar value on the consult | The $1,000 figure was pulled from the commercial script for having no source. **Appears in all four batches** | **Needs Fabian's decision** |
 | §14 · p173 | Inject scarcity | `BRAND-VOICE.md` bans fake scarcity | **Resolved by the book itself** — *"we only have so many hours in a day"*. Render capacity is a real constraint |

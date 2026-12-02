@@ -79,7 +79,7 @@ Ready to hire → sales page. Still deciding → blog.
 ## HARD STOPS
 
 - **"free"** → complimentary · **"AI"** → our design team
-- No review counts, star ratings, or project counts — VIP has **9** reviews, rating unconfirmed
+- No review counts, star ratings, or project counts other than **47 homes** (approved 2026-12-02) — VIP has **9** reviews, rating unconfirmed
 - No invented statistics, HOA rules, street names, or project totals
 - No fake urgency — no "spots left", no deadlines
 - Never *"Irvine averages $4.75"* → *"VIP starts at $4.75 per sq ft of paintable surface"*

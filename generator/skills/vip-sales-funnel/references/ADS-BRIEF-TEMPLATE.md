@@ -60,7 +60,7 @@ copy — never the other way round. Formulas: `HEADLINE-FORMULAS.md` Part F. Ord
 ## Pre-flight (all must be YES)
 - [ ] Same client, scheme, additions and keyword as the page
 - [ ] Every claim already on the page
-- [ ] No invented people, no ratings, no review or project counts
+- [ ] No invented people, no ratings, no review counts, no project count except 47 homes
 - [ ] No "free" (→ complimentary), no "AI" (→ our design team / Custom Visualization Service)
 - [ ] Numbers only from the allowed list; dollar figures only as "starts at $4.75 per sq ft of paintable surface"
 - [ ] Kill test passed: a competitor could not put their logo on it unchanged

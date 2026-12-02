@@ -126,13 +126,14 @@ Numbers we can use, because they are verifiable:
 |---|---|
 | **30 minutes** | the consultation length, `context/OFFER.md` |
 | **2 years** | the warranty, `communities.json → config.warranty` |
+| **47 homes** | the project count, confirmed by Fabian 2026-12-02 (`context/ABOUT-VIP.md` item 7) |
 | **11** | color schemes in the visualizer |
 | **3** | renders returned per consultation |
 | **5 days** | the Gallagher project, where the story is real |
 | **60 / 30 / 10** | the palette ratio |
 | **twice** | what a wrong color costs — true at any price |
 
-Numbers we may **not** use: project counts, review counts, star ratings, or any
+Numbers we may **not** use: any project count other than 47 homes, review counts, star ratings, or any
 percentage without a citation. `CLAUDE.md` bans all of them and `verify-site.js` fails
 the build.
 

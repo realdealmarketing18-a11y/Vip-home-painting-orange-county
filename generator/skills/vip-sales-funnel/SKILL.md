@@ -163,7 +163,7 @@ node generator/swap-checklist.js           # refresh docs/SWAP-CHECKLIST.md
 ## 7 · WHAT THIS SKILL NEVER DOES
 
 - Edit a generated `index.html` (the next build erases it — edit the data).
-- Invent a client, a quote, a review, a rating, an HOA rule, a street, or a project count.
+- Invent a client, a quote, a review, a rating, an HOA rule, a street, or a project count (the one approved count is 47 homes).
 - Put a number in a headline that is not on the allowed list.
 - Reorder the visualizer steps.
 - Publish to WordPress, change `config.staging`, or push to `main` without Fabian.

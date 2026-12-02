@@ -126,7 +126,7 @@ Irvine = 8 pages. Every one needs its own slots filled.
 | Never | Why |
 |---|---|
 | `[First name] [Last initial]` testimonial templates | Fabricated reviews. Legal and trust exposure. |
-| "500+ Estates", "47 homeowners", any project count | **Unverified.** No count exists. |
+| "500+ Estates", "120+ Projects", any count other than **47 homes** | Unverified. **47 homes** is the one approved count (Fabian, 2026-12-02). |
 | "5-Star Rated", review counts, `aggregateRating` | VIP has **9** reviews, rating unconfirmed. |
 | "7 spots left", "limited availability this month" | Fake scarcity destroys the positioning. |
 | "$45K in paint adds $200K in value", "67% of homeowners…" | Uncited statistics. |

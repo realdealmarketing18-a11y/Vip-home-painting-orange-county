@@ -146,7 +146,7 @@ bullet, a headline, or an ad until Fabian confirms them.**
 
 | Cannot claim | Why |
 |---|---|
-| Number of customers served · "120+ projects" | No verified project count. The "500 estates" claim was already pulled as unsourceable |
+| Number of customers served · "120+ projects" | Use **47 homes** only (Fabian confirmed 2026-12-02). "120+" and "500 estates" stay pulled |
 | Review count · star rating · `aggregateRating` | 9 reviews, rating unconfirmed (4.6 vs 5.0). A false rating has reached a live page **twice** |
 | EPA Lead Certified | Not held yet. CertaPro displays it; VIP does not |
 | CSLB licence number | Never captured |

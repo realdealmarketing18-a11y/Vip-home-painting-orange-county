@@ -95,7 +95,7 @@ Hidden Canyon at $9.15M and Stonegate at $1.82M do not share a voice.
 ## 🚫 HARD STOPS — the gate fails the build on these
 
 - `[First name] [Last initial]` testimonial templates — fabricated reviews
-- Any project count ("500+ estates", "47 homeowners") — **unverified**
+- Any project count other than **47 homes** ("500+ estates", "120+ projects") — **unverified**. 47 homes is approved (Fabian, 2026-12-02).
 - Review counts, star ratings, `aggregateRating` — VIP has **9**, rating unconfirmed
 - Fake scarcity ("7 spots left")
 - Uncited statistics

@@ -130,5 +130,6 @@ Fraunces (serif) + Inter (sans)
 5. **Actual Google rating** — 4.6 or 5.0.
 6. **The three on-page testimonials** (Linda Quarry, Carol Brown, Tony Minardi) carry a
    Google badge — real, or placeholders?
-7. **"120+ Projects Done"** — true project count?
+7. ~~True project count?~~ **ANSWERED 2026-12-02: 47 homes.** Fabian approved "47 homes"
+   for ads, pages and headlines. "120+ Projects Done" is still wrong and stays off.
 8. **Years in business, crew size, service radius.**

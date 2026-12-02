@@ -542,7 +542,7 @@ console.log('\n12. headline contract');
    Only the provable half is enforced. Whether a headline forces the read or
    opens real intrigue is the writer's job -- no gate can score that. */
 {
-  const ALLOWED_NUMS = ['30', '2', '11', '3', '5', '60/30/10', '8', '15', '4.75'];
+  const ALLOWED_NUMS = ['30', '2', '11', '3', '5', '47', '60/30/10', '8', '15', '4.75']; // 47 = homes, Fabian 2026-12-02
   const HYPE = ['amazing', 'incredible', 'stunning', 'jaw-dropping', 'exceptional', 'irresistible'];
   let bad12 = 0, withNum = 0, total = 0;
   const longOnes = [];

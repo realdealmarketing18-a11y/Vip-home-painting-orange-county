@@ -59,12 +59,12 @@ signals a structure they can follow. It also makes the copy easier to write, bec
 number decides the shape.
 
 > Only these are available, and the gate fails the build on anything else:
-> **30 minutes** · **2 years** · **11** schemes · **3** renders · **5 days** · **60/30/10**
+> **30 minutes** · **2 years** · **11** schemes · **3** renders · **5 days** · **47 homes** · **60/30/10**
 > · **twice** · **8–15 years** (the repaint window, from `07-VOICE.md`)
 > · **$4.75 per square foot of paintable surface** — always "starts at", never an average.
 >
-> Never usable: project counts, review counts, star ratings, or any percentage without a
-> citation.
+> Never usable: any project count other than 47 homes (approved 2026-12-02), review counts,
+> star ratings, or any percentage without a citation.
 
 **Essential 3 — Create irresistible intrigue.** Attention and benefit are not enough; the
 reader has to be *curious*. Open a gap the next line closes. Scale the intensity by tier
@@ -168,7 +168,8 @@ implies precision, and is checkable — which is also the catch, so only these a
 available:
 
 **30 minutes** (consultation) · **2 years** (warranty) · **11** (schemes) · **3**
-(renders returned) · **5 days** (Gallagher, where the story is real) · **60/30/10**
+(renders returned) · **5 days** (Gallagher, where the story is real) · **47 homes**
+(project count, Fabian 2026-12-02) · **60/30/10**
 (palette ratio) · **twice** (what a wrong color costs)
 
 **Twice is the strongest of them.** No citation needed, true at $25,000 or $250,000,
@@ -176,8 +177,8 @@ and unarguable. A6 with the number reads:
 
 > "A Wrong Color Costs the Whole Job Twice. See Yours First — in 30 Minutes."
 
-Never usable: project counts, review counts, star ratings, or any percentage without a
-citation. `verify-site.js` fails the build on all of them.
+Never usable: any other project count, review counts, star ratings, or any percentage
+without a citation. `verify-site.js` fails the build on all of them.
 
 Full strategic context — the HALO drivers this ladders to, and the fascination bullets —
 is in `COPY-FRAMEWORK.md` in this folder.
@@ -416,7 +417,8 @@ formula write a promise the business has not made.
 - Almost nobody who regrets their color ever saw it on their own house first.
 - Your community association's design review package, prepared for you.
 
-> **Removed and why:** "Used by 47 homeowners", "12 Crystal Cove homeowners", "$45K in paint
+> **Restored 2026-12-02:** "47 homes" (Fabian confirmed the count).
+> **Removed and why:** "12 Crystal Cove homeowners", "$45K in paint
 > adds $200K in value", "67% of homeowners regret", "7 spots left". All unverified or fake
 > scarcity. Restore only with real numbers.
 
@@ -499,7 +501,7 @@ That test applies to every headline in this file, not just Part F.
 ### Never
 - "AI", "AI-powered", "artificial intelligence", "machine learning", "automated"
 - "free"
-- Any project count, review count, or star rating
+- Any project count other than 47 homes, review count, or star rating
 - Fake scarcity or spot counts
 - Uncited statistics
 
