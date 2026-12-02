@@ -65,13 +65,26 @@ Two columns, filled before any copy:
 
 ## 5 · The Power Guarantee (pp. 175–186)
 
-Why: cold traffic does not trust you yet; a guarantee is a proof element. The book says few
-buyers ever claim one and it can lift sales sharply — treat that as the author's claim, not a
-VIP number.
+Why (pp. 178–180):
+- In any sale someone carries the risk, and it is usually the buyer. Their biggest risk is
+  believing your promise: you are asking them to take your word for it, in a market full of
+  people who over-promise.
+- So treat the guarantee as a **proof element**, not only a "risk reversal" for fence-sitters:
+  it shows how sure you are that you'll deliver every promise in the offer.
+- Its job: make the prospect feel safe that they get everything promised, or they're made whole.
+- Ask yourself what you'd do anyway if a client was unhappy. If you'd make it right, say so
+  up front. Consumer law usually already obliges a fix (the book cites Australia; for VIP that
+  is a question for Fabian, not something to state in an ad).
+- The book claims a strong guarantee can triple sales, is claimed under 5% of the time, and
+  wins about five honest buyers for every one who abuses it. These are the author's claims,
+  never VIP numbers.
 
 **Seven steps to build one:**
-1. **Study the competition** — what do they guarantee? Usually nothing, or something vague.
-2. **List your real strengths.**
+1. **Study the competition** — search other painters plus "guarantee", have someone call and
+   ask about theirs, and look outside painting and outside Orange County for strong ones. Write
+   them down: is it specific and performance-based, or plain "satisfaction guaranteed"?
+2. **Laser in on your strengths** — what VIP does better than competitors (speed, craftsmanship,
+   prep, clean job sites, results that hold up, time or money saved). Guarantee that thing.
 3. **Be specific.** Never "satisfaction". Write down the good outcome the client gets, in
    detail, and guarantee *that*, in a way they can measure.
 4. **Choose a payback.** Low cost to you, high perceived value to them; it should take the risk
@@ -124,7 +137,7 @@ Rules for the consult offer:
 > Complimentary 30-Minute Custom Color Scheme Visualization (Valued at $___)
 > During your 30 minutes you'll discover…
 > • how your own house looks in [N] Sherwin-Williams schemes
-> • the color mistake that costs homeowners $1,000 *(from Fabian's copy doc)*
+> • the color mistake that costs homeowners $1,000 *(Fabian's own line; he confirmed keeping it, Dec 2)*
 > • …
 
 ## 7 · The 17-Step Secret Selling System (pp. 191–197)
