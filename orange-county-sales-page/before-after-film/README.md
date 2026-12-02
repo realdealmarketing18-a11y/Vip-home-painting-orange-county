@@ -35,3 +35,23 @@ ffmpeg -y -ss 26.5 -i vip-before-after-4x5.mp4  -frames:v 1 -vf scale=720:900  -
 - Phone is `config.phone`: (949) 418-6461. No "free", no "AI", no ratings.
 - Paint colors show as paint cans, never flat chips.
 - Videos are silent; add music in the posting app.
+
+## Film tools (voiceover, captions, cleanup)
+Work sessions reset, so run the setup once per session (a few minutes):
+```
+bash orange-county-sales-page/before-after-film/tools/setup.sh
+```
+Then, from `orange-county-sales-page/before-after-film/`:
+```
+# 1. Trim dead air out of the voiceover take
+~/filmtools/bin/auto-editor vo-raw.wav -o vo.wav --no-open
+# 2. Word-timed captions from the voiceover (writes vo.json with each word's start/end)
+~/filmtools/bin/whisperx vo.wav --model small --language en --compute_type int8 --device cpu --output_format json
+# 3. Upscale a soft photo or frame 4x
+~/filmtools/bin/python tools/upscale.py img/in.jpg img/in-4x.png
+# 4. Put the voiceover on a recorded film
+ffmpeg -y -i video/vip-before-after-9x16.mp4 -i vo.wav -c:v copy -c:a aac -b:a 192k -shortest video/vip-before-after-9x16-vo.mp4
+# 5. Cut a crew clip to 2.5s and fit it to 9:16
+ffmpeg -y -ss 0 -t 2.5 -i crew.mp4 -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920" -an img/crew-9x16.mp4
+```
+WhisperX needs `huggingface.co` reachable to download its speech model the first time.
