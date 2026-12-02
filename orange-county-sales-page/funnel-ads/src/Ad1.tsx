@@ -17,7 +17,7 @@ const Hook: React.FC = () => {
         <Chip style={{ left: 22, top: 22 }}>Before</Chip>
         <Tag />
       </div>
-      <div style={{ position: 'absolute', left: 90, top: 190, opacity: seg(f, 0, 14), transform: `translateX(${(1 - seg(f, 0, 40, E.outCubic)) * 220}px)` }}>
+      <div style={{ position: 'absolute', left: 90, top: 190, opacity: 1, transform: `translateX(${(1 - seg(f, 0, 40, E.outCubic)) * 220}px)` }}>
         <ClientCard />
       </div>
       <BlurWords t={f} t0={8} t1={62} text="The Gallaghers saw their house in 11 color schemes."

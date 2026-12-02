@@ -127,7 +127,7 @@ export const SfxTrack: React.FC<{ list: Sfx[] }> = ({ list }) => (
 );
 
 // beat wrapper: quick crossfade in
-export const Beat: React.FC<{ from: number; dur: number; children: React.ReactNode; fadeIn?: number }> = ({ from, dur, children, fadeIn = 8 }) => (
+export const Beat: React.FC<{ from: number; dur: number; children: React.ReactNode; fadeIn?: number }> = ({ from, dur, children, fadeIn = 0 }) => (
   <Sequence from={from} durationInFrames={dur}><FadeIn n={fadeIn}>{children}</FadeIn></Sequence>
 );
 const FadeIn: React.FC<{ n: number; children: React.ReactNode }> = ({ n, children }) => {

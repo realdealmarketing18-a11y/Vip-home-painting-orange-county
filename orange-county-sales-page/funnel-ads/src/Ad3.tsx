@@ -37,7 +37,7 @@ const LeadZoom: React.FC<CtaProps> = ({ variant }) => {
       <div style={{ position: 'absolute', left: 90, top: 180, opacity: seg(f, 26, 40) }}><ClientCard size={84} /></div>
       <div style={{ position: 'absolute', left: L, top: T, width: 900, fontFamily: SERIF, fontWeight: 500, fontSize: 92, lineHeight: 1.06, letterSpacing: '-.015em', transformOrigin: m ? `${m.x}px ${m.y}px` : '0 0', transform: `translate(${dx}px, ${dy}px) scale(${s})` }}>
         {words.map((w, i) => {
-          if (i === 0) return <span key={i} ref={lead} style={{ display: 'inline-block', marginRight: '0.24em', color: C.goldB, fontStyle: 'italic', opacity: intro }}>{w}</span>;
+          if (i === 0) return <span key={i} ref={lead} style={{ display: 'inline-block', marginRight: '0.24em', color: C.goldB, fontStyle: 'italic' }}>{w}</span>;
           const st = 24 + (i - 1) * 4;
           const q = seg(f, st, st + 12, E.outCubic);
           return <span key={i} style={{ display: 'inline-block', marginRight: '0.24em', opacity: seg(f, st, st + 2), transform: `translateY(${(1 - q) * 0.5}em)` }}>{w}</span>;
@@ -112,7 +112,7 @@ const Steps: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: bg }}>
       <div style={{ position: 'absolute', left: 90, top: 260, color: ink }}>
-        <Eyebrow style={{ color: ai === 2 ? C.gold : C.goldB, opacity: inP }}>Your three steps</Eyebrow>
+        <Eyebrow style={{ color: ai === 2 ? C.gold : C.goldB, opacity: inP }}>How it works</Eyebrow>
       </div>
       <div style={{ position: 'absolute', left: 60, top: CY - ROW / 2, width: 960, height: ROW, borderRadius: 26, background: pill, transform: `scale(${pop})`, boxShadow: '0 20px 50px rgba(0,0,0,.3)', opacity: inP }} />
       {STEPS.map(([a, b, c], i) => {
