@@ -102,3 +102,7 @@ and sitemap entry names viphomepainting.com, so Google consolidates onto the rea
 Still `noindex` on purpose (not sales pages): root redirect `index.html`, `thank-you/`, the
 `*-demo/` folders. The build sitemap no longer lists `/orange-county-sales-page/` on a live
 build — on WordPress that page is `/`.
+**Live on WordPress 2026-12-17** (via Novamira): `rank_math_robots` → `index,follow` on the 21
+sales pages (ids 3617–3639, 4148–4150); the old value is kept in `_vip_robots_before_launch`
+on each page for undo. Verified by fetching every URL: all serve `index, follow`; `/thank-you/`
+still `noindex`. Rank Math sitemap cache cleared — `page-sitemap.xml` now lists all 21.
