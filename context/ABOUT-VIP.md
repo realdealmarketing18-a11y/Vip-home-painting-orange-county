@@ -55,7 +55,10 @@ enamel, boxes sprayed in place, hardware re-hung square.
 
 - **Sherwin-Williams Emerald and Duration** exterior acrylics; Emerald urethane trim enamel
 - **Graco and Titan professional airless spray rigs**, back-rolled on stucco
-- Two coats at full wet-mil thickness, never over-thinned
+- Two coats at full wet-mil thickness, never over-thinned, on **any colour change**
+- **One coat** only for a same-colour refresh — e.g. apartment units repainted between
+  tenants. Confirmed by Fabian 2026-12-17. Ad line that uses it: *"1 coat to refresh the
+  same color. 2 coats for a new color."*
 - Full masking and containment; wind-checked spray scheduling; clean site every evening
 - Raking-light inspection and a founder's walkthrough at completion
 
