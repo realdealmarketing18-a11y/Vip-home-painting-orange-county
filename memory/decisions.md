@@ -90,3 +90,15 @@ Idioms that contain "free" get **reworded**, not swapped. This one becomes
 ~~**Pending:** the one line in `index.html`~~ **Done 2026-09-15** by the hero-redesign
 session it was left for — `orange-county-sales-page/index.html` now reads "2-Year Warranty &
 Concierge Experience". No other file carried the phrase.
+
+## D-14 · Launch: every sales page is indexable
+Fabian's call, 2026-12-17: "change the no index to index for search engines on all sales
+pages." `config.staging: false`, `config.siteBase: https://viphomepainting.com` — the D-02
+one-edit launch. All 21 generated pages and the county page now emit
+`index, follow, max-snippet:-1, max-image-preview:large`; `verify-site.js` check 7 fails the
+build on any stray noindex.
+**The github.io twin is now indexable too.** That is accepted: every canonical, JSON-LD `@id`
+and sitemap entry names viphomepainting.com, so Google consolidates onto the real domain.
+Still `noindex` on purpose (not sales pages): root redirect `index.html`, `thank-you/`, the
+`*-demo/` folders. The build sitemap no longer lists `/orange-county-sales-page/` on a live
+build — on WordPress that page is `/`.

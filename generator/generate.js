@@ -2178,8 +2178,13 @@ function navCtx(fromPath, citySlug, assetBase, bottomLine) {
 function buildSitemap() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
-    { loc: `${CFG.siteBase}/`, priority: '0.8' },
-    { loc: `${CFG.siteBase}/orange-county-sales-page/`, priority: '1.0' },
+    /* On the real domain the Orange County page IS the front page (WordPress
+       serves it at "/"), so /orange-county-sales-page/ only exists on the
+       build site. Listing it on a live build would advertise a 404. */
+    ...(CFG.staging
+      ? [{ loc: `${CFG.siteBase}/`, priority: '0.8' },
+         { loc: `${CFG.siteBase}/orange-county-sales-page/`, priority: '1.0' }]
+      : [{ loc: `${CFG.siteBase}/`, priority: '1.0' }]),
     ...SERVICES.map(s => ({ loc: `${CFG.siteBase}/${s.slug}/`, priority: '0.9' })),
     ...CITIES.cities.map(c => ({ loc: `${CFG.siteBase}/${c.slug}/`, priority: '0.95' })),
     ...CITIES.cities.flatMap(c => c.hoa_page ? [{ loc: `${CFG.siteBase}/${c.slug}/${c.hoa_page.slug}/`, priority: '0.85' }] : []),
