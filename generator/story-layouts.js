@@ -433,7 +433,7 @@ module.exports = function makeStoryLayouts(ctx) {
           <div><div class="name">${esc(s.family)}</div><div class="sub-line">${esc(s.location)}</div></div></div></div>
         <div style="text-align:center;"><div class="case-tag">${tok(g.tag || 'Home Exterior Painting', c)}</div></div>
         <h3 class="case-head">${tok(g.headline || `${MASTER.storyOf(c).short.replace(/^the /, 'The ')}: before, and in the scheme they chose`, c)}</h3>
-        <div class="ba-frame">
+        <div class="ba-frame" role="img" aria-label="Before and after: the same home, before and in the color scheme the owners chose">
           ${g.caption ? `<div class="ba-cap">${tok(g.caption, c)}</div>` : ''}
           <div class="ba-img before" style="background-image: url('${photo(s.before)}')"></div>
           <div class="ba-img after"  style="background-image: url('${photo(s.after)}')"></div>
@@ -558,7 +558,7 @@ module.exports = function makeStoryLayouts(ctx) {
       ${b.lead ? `<p class="lead">${rtok(b.lead, c)}</p>` : ''}
     </div>
     <div class="lx-reveal">
-      <div class="ba-frame lx-reveal-frame">
+      <div class="ba-frame lx-reveal-frame" role="img" aria-label="Before and after: the same home, before and finished in its new color scheme">
         <div class="ba-img before" style="background-image: url('${photo(s.before)}')"></div>
         <div class="ba-img after"  style="background-image: url('${photo(sig)}')"></div>
         <div class="ba-rail"><div class="ba-handle"><span class="pin top"></span><span class="pin bot"></span><div class="knob">${knob}</div></div></div>

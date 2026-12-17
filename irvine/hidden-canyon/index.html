@@ -580,6 +580,12 @@
   .pill-wrap-lede { margin-bottom: 0; }
   .hero-cinema .pill-wrap-lede .avatar-pill { margin: 20px 0 0; }
   .hero-cinema .pill-wrap-lede + .ttl-hero { margin-top: 22px; }
+  /* The search phrase, inside the H1 so Google reads it as the headline, set
+     small like an eyebrow so Fabian's sentence below stays the headline the
+     reader sees. */
+  .ttl-hero .h1-kicker { display: block; font-family: var(--font-sans); font-weight: 700;
+    font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold-bright); margin-bottom: 14px; line-height: 1.4; }
   /* the chip used to sit between the kicker and the film block and was doing
      that spacing for free; now that it leads, the play block needs its own */
   .hero-cinema .play-wrap { margin-top: 26px; }
@@ -4301,7 +4307,7 @@ footer { background: var(--navy-deep); color: rgba(255,255,255,0.85); padding: 7
       <p class="lead">The ending first: the Gallaghers’ Newport Beach house in Riviera Tuxedo, with LED Slot Sconce lighting and Limestone Pillars. Smooth stucco hides nothing, and a canyon-edge lot shows a color in shade and sun at once — so each choice was seen on the whole house first.</p>
     </div>
     <div class="lx-reveal">
-      <div class="ba-frame lx-reveal-frame">
+      <div class="ba-frame lx-reveal-frame" role="img" aria-label="Before and after: the same home, before and finished in its new color scheme">
         <div class="ba-img before" style="background-image: url('../../orange-county-sales-page/viz-photos/base.webp')"></div>
         <div class="ba-img after"  style="background-image: url('../../orange-county-sales-page/viz-photos/premium-limestone-pillars--riviera.jpg')"></div>
         <div class="ba-rail"><div class="ba-handle"><span class="pin top"></span><span class="pin bot"></span><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(12 0)"/></svg></div></div></div>
@@ -4693,7 +4699,7 @@ footer { background: var(--navy-deep); color: rgba(255,255,255,0.85); padding: 7
           <div><div class="name">The Gallagher Family</div><div class="sub-line">Pelican Hill, Newport Beach</div></div></div></div>
         <div style="text-align:center;"><div class="case-tag">Custom Visualization</div></div>
         <h3 class="case-head">The Gallaghers: the house before, and in Riviera Tuxedo</h3>
-        <div class="ba-frame">
+        <div class="ba-frame" role="img" aria-label="Before and after: the same home, before and in the color scheme the owners chose">
           
           <div class="ba-img before" style="background-image: url('../../orange-county-sales-page/viz-photos/base.webp')"></div>
           <div class="ba-img after"  style="background-image: url('../../orange-county-sales-page/viz-photos/scheme-riviera.jpg')"></div>

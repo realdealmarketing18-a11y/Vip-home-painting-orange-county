@@ -328,7 +328,7 @@ function modCaseStudy(c, no, bg) {
           <div><div class="name">${esc(s.client_name)}</div><div class="sub-line">${esc(s.client_location || '')}</div></div></div></div>` : ''}
         <div style="text-align:center;"><div class="case-tag">${esc(s.tag || 'Home Exterior Painting')}</div></div>
         <h3 class="case-head">${esc(s.headline)}</h3>
-        <div class="ba-frame">
+        <div class="ba-frame" role="img" aria-label="Before and after photos: ${esc(s.caption || s.headline)}">
           ${s.caption ? `<div class="ba-cap">${esc(s.caption)}</div>` : ''}
           <div class="ba-img before" style="background-image: url('${s.before_photo}')"></div>
           <div class="ba-img after"  style="background-image: url('${s.after_photo}')"></div>
