@@ -27,7 +27,7 @@
 <!-- Geo / Local -->
 <meta name="geo.region" content="US-CA">
 <meta name="geo.placename" content="Orange County, California">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 
 <!-- ============ STRUCTURED DATA — LocalBusiness + FAQ + WebPage ============ -->
 <script type="application/ld+json">
@@ -71,15 +71,14 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://realdealmarketing18-a11y.github.io/Vip-home-painting-orange-county/orange-county-sales-page/#faq",
+      "@id": "https://viphomepainting.com/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "How much does exterior house painting cost in Orange County CA?", "acceptedAnswer": { "@type": "Answer", "text": "VIP Home Painting starts at $4.75 per square foot of paintable surface. Where a project lands above that depends on the home — how much prep and repair the existing paint needs, the amount of trim and detail work, the height and access, and the finish you choose. A straightforward repaint and a stucco estate with extensive wood trim are not the same job. Every estimate is complimentary, itemised and no-obligation, and includes a custom visualization of your own home in the colors you are considering. Call (949) 418-6461." } },
         { "@type": "Question", "name": "How much does an exterior color consultation cost?", "acceptedAnswer": { "@type": "Answer", "text": "Independent color consultants charge roughly $300 to $1,000 for an exterior color consultation, and one widely used online service publishes a $329 exterior package. What it delivers is a written report with three color variations plus paint sample cards mailed to you. VIP Home Painting's Custom Visualization Service works differently and is complimentary: our design team paints at least 11 complete color schemes \u2014 body, trim and accent together \u2014 onto a photo of your own home, so you judge the result on your house instead of on a card. It takes about 30 minutes and includes an itemised estimate. Call (949) 418-6461." } },
         { "@type": "Question", "name": "Do you paint homes in Newport Beach and Newport Coast?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. VIP Home Painting provides full exterior and interior painting in Newport Beach, Newport Coast, Corona del Mar, and surrounding luxury communities, using Sherwin-Williams premium paints and backed by a 2-Year Warranty." } },
         { "@type": "Question", "name": "Do you offer painting services in Coto de Caza and Irvine?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. We serve Coto de Caza, Irvine, Laguna Beach, Mission Viejo, Dana Point, Ladera Ranch, and all Orange County communities, specializing in luxury residential exterior painting for gated and high-value neighborhoods." } },
         { "@type": "Question", "name": "How long does it take to paint a house exterior in Orange County?", "acceptedAnswer": { "@type": "Answer", "text": "Most Orange County residential exterior painting projects are completed in 3 to 5 days, including color consultation, surface preparation, priming, and painting, with minimal disruption to your schedule." } },
-        { "@type": "Question", "name": "What paint brands do you use for Orange County homes?", "acceptedAnswer": { "@type": "Answer", "text": "We exclusively use Sherwin-Williams premium exterior lines such as Emerald and Duration, engineered to withstand Southern California coastal UV and heat. We never use builder-grade paint on luxury homes." } },
-        { "@type": "Question", "name": "Are you licensed and insured to paint homes in Orange County CA?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. VIP Home Painting is fully Licensed, Bonded, and Insured in the State of California, carrying general liability and workers' compensation coverage on every Orange County project." } }
+        { "@type": "Question", "name": "What paint brands do you use for Orange County homes?", "acceptedAnswer": { "@type": "Answer", "text": "We exclusively use Sherwin-Williams premium exterior lines such as Emerald and Duration, engineered to withstand Southern California coastal UV and heat. We never use builder-grade paint on luxury homes." } }
       ]
     },
     {
@@ -122,9 +121,9 @@
     },
     {
       "@type": "WebPage",
-      "@id": "https://realdealmarketing18-a11y.github.io/Vip-home-painting-orange-county/orange-county-sales-page/",
+      "@id": "https://viphomepainting.com/",
       "name": "Exterior House Painting Orange County CA | VIP Home Painting",
-      "url": "https://realdealmarketing18-a11y.github.io/Vip-home-painting-orange-county/orange-county-sales-page/",
+      "url": "https://viphomepainting.com/",
       "inLanguage": "en-US",
       "about": { "@id": "https://viphomepainting.com/#business" },
       "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["h1", ".ttl", ".faq-q"] }
@@ -661,6 +660,12 @@
   .pill-wrap-lede { margin-bottom: 0; }
   .hero-cinema .pill-wrap-lede .avatar-pill { margin: 20px 0 0; }
   .hero-cinema .pill-wrap-lede + .ttl-hero { margin-top: 22px; }
+  /* The search phrase, inside the H1 so Google reads it as the headline, set
+     small like an eyebrow so Fabian's sentence below stays the headline the
+     reader sees. */
+  .ttl-hero .h1-kicker { display: block; font-family: var(--font-sans); font-weight: 700;
+    font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold-bright); margin-bottom: 14px; line-height: 1.4; }
   /* the chip used to sit between the kicker and the film block and was doing
      that spacing for free; now that it leads, the play block needs its own */
   .hero-cinema .play-wrap { margin-top: 26px; }
@@ -3283,19 +3288,21 @@
      needs -- so one asset serves the page and social with no second export.
      Mechanic is the page's existing .ba-frame, driven by initBA, rather
      than a second slider written to do the same job. */
+  .service-img.is-render { position: relative; }
+  .service-img.is-render::after { content: 'Rendered visualization of the Gallaghers\2019  project'; position: absolute; left: 10px; bottom: 10px;
+    background: rgba(20,24,56,.82); color: #F5EFE2; font-family: var(--font-sans); font-size: 10px; font-weight: 600; padding: 4px 9px; border-radius: 3px; }
   .demo-swipe { width: 100%; position: relative; }
   .demo-swipe .ba-frame { aspect-ratio: 16/9; border-radius: 3px;
     box-shadow: 0 0 0 1px rgba(201,169,97,.55), 0 0 0 5px #fff,
       0 18px 38px rgba(26,31,78,.20); }
   .demo-swipe .ba-handle .knob { width: 40px; height: 40px; }
   .demo-swipe .ba-label { font-size: 8.5px; letter-spacing: .14em; padding: 4px 9px; }
-  /* Unmissable, and one line to delete when real footage lands. */
-  .demo-swipe::after { content: 'Placeholder — demo footage pending';
-    position: absolute; left: 0; right: 0; bottom: -19px;
-    font-family: var(--font-sans); font-size: 8.5px; font-weight: 700;
-    letter-spacing: .13em; text-transform: uppercase;
+  /* Renders are always labelled as renders. Swap this line when real footage lands. */
+  .demo-swipe::after { content: 'Rendered visualization of the Gallaghers\2019  project';
+    display: block; margin-top: 11px; line-height: 1.45;
+    font-family: var(--font-sans); font-size: 10px; font-weight: 600;
     color: var(--gold-deep); text-align: center; }
-  .cand-reasons .demo-swipe, .step .demo-swipe { margin-bottom: 22px; }
+  .cand-reasons .demo-swipe, .step .demo-swipe { margin-bottom: 14px; }
   .step .demo-swipe { max-width: 300px; margin-inline: auto; }
   /* The crown brush marks each reason instead of a number badge. The
      numbers have not gone anywhere — they are inside the bold lines
@@ -3657,7 +3664,8 @@
            Longer than the ceiling a previous pass invented, and that ceiling
            was the thing that was wrong -- "keep it simple" is one idea in
            plain words, not a word count. See HEADLINE-FORMULAS.md Part 0. -->
-      <h1 class="ttl-hero">Discover How Orange County Homeowners Get Exterior
+      <h1 class="ttl-hero"><span class="h1-kicker">Orange County House Painters</span>
+        Discover How Orange County Homeowners Get Exterior
         House Painting Right the First Time in 30 Minutes
         <span class="gold">&hellip; Before a Single Brushstroke</span></h1>
       <!-- The slogan, told as what actually happened to them. Set as three
@@ -3929,7 +3937,7 @@
       <li>
         <img class="cr-brush" src="assets/logos/logo-brush-navy.png" alt="" width="128" height="294" loading="lazy" decoding="async"/>
         <div class="demo-swipe">
-          <div class="ba-frame">
+          <div class="ba-frame" role="img" aria-label="Before and after: the same Newport Beach home, then repainted in the Pacific Sage Estate scheme">
             <div class="ba-img before" style="background-image:url('viz-photos/base.webp')"></div>
             <div class="ba-img after" style="background-image:url('viz-photos/scheme-pacificsage.jpg')"></div>
             <div class="ba-rail"><div class="ba-handle"><span class="pin top"></span><span class="pin bot"></span><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(12 0)"/></svg></div></div></div>
@@ -3944,7 +3952,7 @@
       <li>
         <img class="cr-brush" src="assets/logos/logo-brush-navy.png" alt="" width="128" height="294" loading="lazy" decoding="async"/>
         <div class="demo-swipe">
-          <div class="ba-frame">
+          <div class="ba-frame" role="img" aria-label="Before and after: the same Newport Beach home, then repainted in the Marine Layer scheme">
             <div class="ba-img before" style="background-image:url('viz-photos/base.webp')"></div>
             <div class="ba-img after" style="background-image:url('viz-photos/scheme-marinelayer.jpg')"></div>
             <div class="ba-rail"><div class="ba-handle"><span class="pin top"></span><span class="pin bot"></span><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(12 0)"/></svg></div></div></div>
@@ -3959,7 +3967,7 @@
       <li>
         <img class="cr-brush" src="assets/logos/logo-brush-navy.png" alt="" width="128" height="294" loading="lazy" decoding="async"/>
         <div class="demo-swipe">
-          <div class="ba-frame">
+          <div class="ba-frame" role="img" aria-label="Before and after: the same Newport Beach home, then repainted in the Coastal Organic Compound scheme">
             <div class="ba-img before" style="background-image:url('viz-photos/base.webp')"></div>
             <div class="ba-img after" style="background-image:url('viz-photos/scheme-organic.jpg')"></div>
             <div class="ba-rail"><div class="ba-handle"><span class="pin top"></span><span class="pin bot"></span><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(12 0)"/></svg></div></div></div>
@@ -4405,7 +4413,7 @@
     <div class="steps">
       <div class="step"><div class="step-num"><span>1</span></div>
         <div class="demo-swipe">
-          <div class="ba-frame">
+          <div class="ba-frame" role="img" aria-label="Before and after: the same Newport Beach home, then repainted in the Riviera Tuxedo scheme">
             <div class="ba-img before" style="background-image:url('viz-photos/base.webp')"></div>
             <div class="ba-img after" style="background-image:url('viz-photos/scheme-riviera.jpg')"></div>
             <div class="ba-rail"><div class="ba-handle"><span class="pin top"></span><span class="pin bot"></span><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(12 0)"/></svg></div></div></div>
@@ -4415,7 +4423,7 @@
         </div><div class="step-title">Personalized Exterior Color Consultation</div><div class="step-desc">We start with mood, not color. You describe how the house should feel, and that narrows eleven exterior palettes down to the few worth seeing on the whole facade.</div></div>
       <div class="step"><div class="step-num"><span>2</span></div>
         <div class="demo-swipe">
-          <div class="ba-frame">
+          <div class="ba-frame" role="img" aria-label="Before and after: the same Newport Beach home, then repainted in the Obsidian Monolith scheme">
             <div class="ba-img before" style="background-image:url('viz-photos/base.webp')"></div>
             <div class="ba-img after" style="background-image:url('viz-photos/scheme-obsidian.jpg')"></div>
             <div class="ba-rail"><div class="ba-handle"><span class="pin top"></span><span class="pin bot"></span><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(12 0)"/></svg></div></div></div>
@@ -4425,7 +4433,7 @@
         </div><div class="step-title">Customized Visualizations In 30 Minutes</div><div class="step-desc">Your own house comes back rendered in every direction you shortlisted &mdash; then the decisions no one else puts in front of you: lighting, siding texture, stone, and the garage door.</div></div>
       <div class="step"><div class="step-num"><span>3</span></div>
         <div class="demo-swipe">
-          <div class="ba-frame">
+          <div class="ba-frame" role="img" aria-label="Before and after: the same Newport Beach home, then repainted in the Pebble Beach Manor scheme">
             <div class="ba-img before" style="background-image:url('viz-photos/base.webp')"></div>
             <div class="ba-img after" style="background-image:url('viz-photos/scheme-pebblebeach.jpg')"></div>
             <div class="ba-rail"><div class="ba-handle"><span class="pin top"></span><span class="pin bot"></span><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(12 0)"/></svg></div></div></div>
@@ -4448,14 +4456,7 @@
         <div class="pill-wrap"><div class="avatar-pill"><div class="ph">D&amp;S</div><div><div class="name">Douglas &amp; Sheri</div><div class="sub-line">Pelican Hill, Newport Beach</div></div></div></div>
         <div style="text-align:center;"><div class="case-tag">Home Exterior Painting</div></div>
         <h3 class="case-head">Douglas &amp; Sheri's Personalized Exterior Painting Transformation In Newport Beach, CA</h3>
-        <div class="ba-frame">
-          <div class="ba-cap">Pelican Hill Exterior</div>
-          <div class="ba-img before" style="background-image: url('https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=1000&auto=format&fit=crop&q=80')"></div>
-          <div class="ba-img after"  style="background-image: url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1000&auto=format&fit=crop&q=80')"></div>
-          <div class="ba-rail"><div class="ba-handle"><span class="pin top"></span><span class="pin bot"></span><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(12 0)"/></svg></div></div></div>
-          <div class="ba-label l">Before</div>
-          <div class="ba-label r">After</div>
-        </div>
+        <!-- PHOTOS NEEDED: real before/after of this home. Stock houses were removed 2027-01-01. -->
         <p class="drop">Douglas and Sheri, longtime residents of Newport Beach, wanted to make their Pelican Hill estate truly their own. With our expert guidance and a COMPLIMENTARY 30-Minute Personalized Color Consultation, we helped them choose a sophisticated coastal palette that reflected their unique style.</p>
         <ul class="case-detail-list">
           <li><div class="lbl">Reason</div><div class="val">Stand out in Pelican Hill with a sophisticated, elegant look.</div></li>
@@ -4470,14 +4471,7 @@
         <div class="pill-wrap"><div class="avatar-pill"><div class="ph">C&amp;J</div><div><div class="name">Ceasar &amp; Julie</div><div class="sub-line">Shady Canyon, Irvine</div></div></div></div>
         <div style="text-align:center;"><div class="case-tag">Home Exterior Painting</div></div>
         <h3 class="case-head">Ceasar &amp; Julie's Personalized Exterior Painting Transformation In Irvine, CA</h3>
-        <div class="ba-frame">
-          <div class="ba-cap">Unbelievable 4-Day Paint</div>
-          <div class="ba-img before" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000&auto=format&fit=crop&q=80')"></div>
-          <div class="ba-img after"  style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&auto=format&fit=crop&q=80')"></div>
-          <div class="ba-rail"><div class="ba-handle"><span class="pin top"></span><span class="pin bot"></span><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(12 0)"/></svg></div></div></div>
-          <div class="ba-label l">Before</div>
-          <div class="ba-label r">After</div>
-        </div>
+        <!-- PHOTOS NEEDED: real before/after of this home. Stock houses were removed 2027-01-01. -->
         <p class="drop">Ceasar and Julie wanted a fresh look for their Irvine home after living there for 10 years. We helped them select a harmonious blend of colors that injected life and personality into every detail of their facade.</p>
         <ul class="case-detail-list">
           <li><div class="lbl">Reason</div><div class="val">Inject life &amp; personality into their 10-year home.</div></li>
@@ -4499,11 +4493,11 @@
         <p class="sub" style="font-weight:600;">No Questions Asked.</p>
         <ul class="checks-row" style="margin-top: 20px;">
           <li>2-Year Warranty on Labor &amp; Materials</li>
-          <li>Licensed, Bonded &amp; Insured</li>
+          <li>Itemized Written Estimate</li>
           <li>100% Satisfaction Guaranteed</li>
         </ul>
       </div>
-      <div class="warranty-seal"><img src="assets/badges/vip-warranty-laurel-web.png" alt="VIP Home Painting 2-Year Warranty seal" loading="lazy" width="448" height="600"/></div>
+      <div class="warranty-seal"><img src="assets/badges/vip-warranty-2-year-web.png" alt="VIP Home Painting 2-Year Written Warranty seal" loading="lazy" width="448" height="600"/></div>
     </div>
   </section>
 
@@ -4629,7 +4623,7 @@
     </div>
     <div class="services-grid">
       <div class="service">
-        <div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900&auto=format&fit=crop&q=80')"></div>
+        <div role="img" aria-label="Rendered visualization of the Gallaghers' Newport Beach home in the Coastal Organic Compound scheme" class="is-render service-img" style="background-image:url('viz-photos/scheme-organic.jpg')"></div>
         <div class="service-body"><h3>Exterior House Painting — Orange County</h3><p>See your own home rendered in every color you are considering before anything is scheduled. Then we prep, prime and finish it in Sherwin-Williams Emerald, across Newport Beach, Irvine and Coto de Caza.</p><a class="svc-link" href="../exterior-painting/" aria-label="Exterior painting details">Learn More</a></div>
       </div>
       <div class="service">
@@ -4845,10 +4839,6 @@
         <summary class="faq-q">What paint brands do you use for Orange County homes?<span class="pm">+</span></summary>
         <div class="faq-a">We exclusively use <b>Sherwin-Williams premium exterior lines</b> such as Emerald and Duration, engineered to withstand Southern California's coastal UV and heat. We never use builder-grade paint on luxury homes.</div>
       </details>
-      <details class="faq-item">
-        <summary class="faq-q">Are you licensed and insured to paint homes in Orange County CA?<span class="pm">+</span></summary>
-        <div class="faq-a">Yes. VIP Home Painting is fully <b>Licensed, Bonded, and Insured</b> in the State of California, carrying general liability and workers' compensation coverage on every Orange County project.</div>
-      </details>
     </div>
   </section>
 
@@ -4984,7 +4974,7 @@
         <div class="f-contact">
           <a href="tel:9494186461">(949) 418-6461</a>
           <a href="mailto:Contact@VIPHomePainting.com">Contact@VIPHomePainting.com</a>
-          <span>Licensed · Bonded · Insured</span>
+          <span>2-Year Written Warranty</span>
           <span>Proudly Serving Orange County, CA</span>
         </div>
         <!-- NAP in readable text, not only in JSON-LD. Locality only — VIP has
@@ -5000,7 +4990,7 @@
         <div class="f-social">
           <a href="https://g.page/viphomepainting" aria-label="VIP Home Painting on Google" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/></svg></a>
         </div>
-        <div class="f-copy">© 2026 VIP Home Painting · CA Licensed &amp; Bonded · Serving Newport Beach · Irvine · Coto de Caza · Newport Coast · Laguna Beach · Mission Viejo · Dana Point · Ladera Ranch · all Orange County</div>
+        <div class="f-copy">© 2026 VIP Home Painting · Serving Newport Beach · Irvine · Coto de Caza · Newport Coast · Laguna Beach · Mission Viejo · Dana Point · Ladera Ranch · all Orange County</div>
       </div>
     </div>
   </footer>

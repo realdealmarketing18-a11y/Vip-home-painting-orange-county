@@ -280,7 +280,7 @@ index.html robots.txt sitemap.xml    must sit at root
 generator-synced. Fabian's previous Elementor home page is **untouched** at
 `/luxury-home-painting-southern-california/` — only detached. To undo: `page_on_front` → **3605**.
 
-**Irvine 13** · **Anaheim 5** · both `noindex` pending launch. Gate green at 23 checks.
+**Irvine 13** · **Anaheim 5** · **indexable since 2026-12-17 (D-14)** — `staging: false`. Gate green at 27 checks.
 **Newport Beach, Coto de Caza** queued.
 
 **Ranked next actions and everything blocked on Fabian: `memory/task_plan.md`.**

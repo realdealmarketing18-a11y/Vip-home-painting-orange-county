@@ -11,8 +11,8 @@ Layer: **Project memory** (B.L.A.S.T. Protocol 0). Append; don't rewrite history
 | Cluster | Pages | State |
 |---|---|---|
 | Orange County | 1 — the front page (WP id **4046**, `index,follow`) | live, top of the silo |
-| Irvine | 13 — hub · 6 villages · HOA · pillar guide · 4 cluster articles | live, `noindex` |
-| Anaheim | 5 — hub · Peralta Hills · Summit Pointe · Belsomet · Crown Pointe | live, `noindex` |
+| Irvine | 13 — hub · 6 villages · HOA · pillar guide · 4 cluster articles | live, indexable (D-14) |
+| Anaheim | 5 — hub · Peralta Hills · Summit Pointe · Belsomet · Crown Pointe | live, indexable (D-14) |
 
 **Supporting infrastructure**
 - 146 asset files on the server and registered in the WordPress Media library
@@ -202,7 +202,7 @@ shimmed before it can be measured.
 - Google Search Console + Bing Webmaster Tools — **needs Fabian's login**
 - GBP pin still in Fontana, must move to Anaheim — **needs Fabian's login**
 - 64 `images.unsplash.com` hotlinks still standing in for real VIP photography
-- `config.staging` still `true` — the 18 city pages are deliberately dark
+- ~~`config.staging` still `true`~~ flipped 2026-12-17 (D-14) — all sales pages indexable
 - Novamira file connector dropped mid-session; one asset is on an override path (D-11)
 - **`viz-photos/base.webp` carries a CRMLS watermark.** Cropped out of the hero (16:9) and
   the band cards (background-size), but it is an MLS listing photo — a licensing question,

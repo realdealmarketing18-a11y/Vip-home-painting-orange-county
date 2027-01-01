@@ -328,7 +328,7 @@ function modCaseStudy(c, no, bg) {
           <div><div class="name">${esc(s.client_name)}</div><div class="sub-line">${esc(s.client_location || '')}</div></div></div></div>` : ''}
         <div style="text-align:center;"><div class="case-tag">${esc(s.tag || 'Home Exterior Painting')}</div></div>
         <h3 class="case-head">${esc(s.headline)}</h3>
-        <div class="ba-frame">
+        <div class="ba-frame" role="img" aria-label="Before and after photos: ${esc(s.caption || s.headline)}">
           ${s.caption ? `<div class="ba-cap">${esc(s.caption)}</div>` : ''}
           <div class="ba-img before" style="background-image: url('${s.before_photo}')"></div>
           <div class="ba-img after"  style="background-image: url('${s.after_photo}')"></div>
@@ -2178,8 +2178,13 @@ function navCtx(fromPath, citySlug, assetBase, bottomLine) {
 function buildSitemap() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
-    { loc: `${CFG.siteBase}/`, priority: '0.8' },
-    { loc: `${CFG.siteBase}/orange-county-sales-page/`, priority: '1.0' },
+    /* On the real domain the Orange County page IS the front page (WordPress
+       serves it at "/"), so /orange-county-sales-page/ only exists on the
+       build site. Listing it on a live build would advertise a 404. */
+    ...(CFG.staging
+      ? [{ loc: `${CFG.siteBase}/`, priority: '0.8' },
+         { loc: `${CFG.siteBase}/orange-county-sales-page/`, priority: '1.0' }]
+      : [{ loc: `${CFG.siteBase}/`, priority: '1.0' }]),
     ...SERVICES.map(s => ({ loc: `${CFG.siteBase}/${s.slug}/`, priority: '0.9' })),
     ...CITIES.cities.map(c => ({ loc: `${CFG.siteBase}/${c.slug}/`, priority: '0.95' })),
     ...CITIES.cities.flatMap(c => c.hoa_page ? [{ loc: `${CFG.siteBase}/${c.slug}/${c.hoa_page.slug}/`, priority: '0.85' }] : []),
